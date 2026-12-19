@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>夢売りの町と夜明けの盗賊</title>
+<meta name="description" content="夢を売り買いする町で、夢を貯め込む市長から『夢』を取り返す一夜の物語。盗賊アサと皮肉屋の黒猫ヨルが、夜明けを目指す">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="夢売りの町と夜明けの盗賊">
+<meta property="og:title" content="夢売りの町と夜明けの盗賊">
+<meta property="og:description" content="夢を売り買いする町で、夢を貯め込む市長から『夢』を取り返す一夜の物語。盗賊アサと皮肉屋の黒猫ヨルが、夜明けを目指す">
+<meta property="og:url" content="https://kuro516.github.io/cat20/">
+<meta property="og:image" content="https://kuro516.github.io/cat20/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="夢売りの町と夜明けの盗賊">
+<meta name="twitter:description" content="夢を売り買いする町で、夢を貯め込む市長から『夢』を取り返す一夜の物語。盗賊アサと皮肉屋の黒猫ヨルが、夜明けを目指す">
+<meta name="twitter:image" content="https://kuro516.github.io/cat20/ogp.jpg">
+<link rel="canonical" href="https://kuro516.github.io/cat20/">
+<style>html{color-scheme:dark}body{margin:0}</style>
+</head>
+<body>
+<title>夢売りの町と夜明けの盗賊</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0c0e24; --panel:#151833; --panel2:#1d2147; --fg:#f0ead9; --muted:#a9a6c6;
+  --line:#33376a; --gold:#f2c261; --violet:#b4a2ff; --ink:#0a0b1c;
+  --serif:'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',serif;
+  --sans:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px 18px}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#app{max-width:920px;margin:0 auto;min-height:calc(100dvh - 40px);display:flex;flex-direction:column;gap:10px;position:relative}
+#bar{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;min-width:0;flex-wrap:wrap}
+#bar .ttl{font-family:var(--serif);font-size:13px;letter-spacing:.12em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#bar nav{display:flex;gap:6px;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+.chip[aria-pressed="true"]{border-color:#7a6130}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--fg);white-space:nowrap}
+.chip:hover{border-color:var(--gold)}
+#stage{position:relative;aspect-ratio:16/9;width:min(100%,calc(64dvh*16/9));margin:0 auto;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:var(--ink);isolation:isolate}
+.bgl{position:absolute;inset:0;animation:fadein .7s ease both;z-index:0}
+.bgl img{width:100%;height:100%;object-fit:cover;display:block}
+.bgl .tag{position:absolute;right:8px;bottom:6px;font:11px/1.3 ui-monospace,Menlo,monospace;color:rgba(255,255,255,.55);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+@media (orientation:landscape) and (max-height:520px){.screen h1{font-size:clamp(22px,7dvh,34px);line-height:1.3}.screen .sub{margin-bottom:12px}.screen .hint{display:none}.btns{gap:6px}.btn{padding:7px 18px}#stage{width:min(100%,calc(54dvh*16/9))}#bar .ttl{display:none}#bar{justify-content:center}body{padding-block:6px 8px}#app{gap:6px}#tb{min-height:6.5em;padding:10px 14px 8px}#txt{line-height:1.7}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+#vig{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(5,6,20,.55) 100%)}
+#stage.dream #vig{background:radial-gradient(ellipse at 50% 55%,rgba(150,120,255,.08) 40%,rgba(30,10,70,.6) 100%)}
+.slot{position:absolute;bottom:0;z-index:2;transition:opacity .25s,transform .25s,filter .25s;display:flex;align-items:flex-end;justify-content:center}
+.slot img,.slot svg{height:100%;width:auto;max-width:100%;display:block}
+#sAsa{left:6%;height:94%;width:30%}
+#sYoru{right:8%;height:50%;width:32%}
+#sAsa,#sYoru{transition:opacity .7s}
+#stage.nocast #sAsa,#stage.nocast #sYoru,#stage.nocast #sMayor,#stage.nocast #sNpc,#stage.nocast #sGirl{opacity:0!important;pointer-events:none}
+#sGirl{left:50%;transform:translateX(-50%);height:68%;width:30%;opacity:0;pointer-events:none}
+#sGirl.happy{height:74%;width:40%}
+#stage.girl #sGirl{opacity:1}
+#stage.girl[data-sp="asa"] #sGirl,#stage.girl[data-sp="yoru"] #sGirl,#stage.girl[data-sp="other"] #sGirl,#stage.girl[data-sp="mayor"] #sGirl{filter:brightness(.62) saturate(.8)}
+#stage[data-sp="girl"] #sAsa,#stage[data-sp="girl"] #sYoru{opacity:.92;filter:brightness(.62) saturate(.8)}
+#stage[data-sp="girl"] #sGirl{transform:translateX(-50%) translateY(-1.5%)}
+#sNpc{left:50%;transform:translateX(-50%);height:82%;width:34%;opacity:0;pointer-events:none}
+#sNpc.mother{height:80%;width:30%}
+#stage.npc #sNpc{opacity:1}
+#stage.duo #sGirl{left:40%}
+#stage.duo #sNpc{left:63%}
+#stage.npc[data-sp="asa"] #sNpc,#stage.npc[data-sp="yoru"] #sNpc,#stage.npc[data-sp="girl"] #sNpc,#stage.npc[data-sp="mayor"] #sNpc,#stage.npc[data-sp="other"] #sNpc{filter:brightness(.62) saturate(.8)}
+#stage.girl[data-sp="npc"] #sGirl{filter:brightness(.62) saturate(.8)}
+#stage[data-sp="npc"] #sAsa,#stage[data-sp="npc"] #sYoru{opacity:.92;filter:brightness(.62) saturate(.8)}
+#stage[data-sp="npc"] #sNpc{transform:translateX(-50%) translateY(-1.5%)}
+#name.npc{color:#e3d6a6;border-color:#7a7355}
+#sMayor.wide{height:auto;width:58%;bottom:4%}
+#sMayor.wide img{width:100%;height:auto}
+#sMayor{left:50%;height:92%;width:34%;transform:translateX(-50%);z-index:1;opacity:0;pointer-events:none}
+#stage.mayor #sMayor{opacity:1}
+#stage.mayor #sAsa{left:2%;height:84%}
+#stage.mayor #sYoru{right:3%;height:42%}
+#stage[data-sp="asa"] #sYoru,#stage[data-sp="yoru"] #sAsa,#stage[data-sp="mayor"] #sAsa,#stage[data-sp="mayor"] #sYoru,#stage[data-sp="other"] #sAsa,#stage[data-sp="other"] #sYoru{opacity:.92;filter:brightness(.62) saturate(.8)}
+#stage[data-sp="asa"] #sAsa,#stage[data-sp="yoru"] #sYoru{transform:translateY(-1.5%)}
+#stage:not([data-sp="mayor"]).mayor #sMayor{filter:brightness(.75)}
+.ph-label{font:600 12px var(--sans);fill:#fff;opacity:.8}
+#cap{position:absolute;left:10px;top:10px;z-index:6;background:rgba(10,11,28,.72);border:1px solid var(--line);border-radius:6px;padding:2px 12px;font-family:var(--serif);font-size:14px;letter-spacing:.1em;opacity:0;transition:opacity .4s}
+#cap.on{opacity:1}
+#chl{position:absolute;right:10px;top:10px;z-index:6;font-family:var(--serif);font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.7);text-shadow:0 1px 3px #000}
+#tb{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;min-height:9.2em;position:relative;cursor:pointer;flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
+#name{align-self:flex-start;font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.14em;padding:0 12px;border-radius:6px;margin-bottom:6px;background:var(--panel2);border:1px solid var(--line);min-height:1.7em}
+#name:empty{display:none}
+#name.asa{color:var(--gold);border-color:#7a6130}
+#name.yoru{color:var(--violet);border-color:#5b4f9a}
+#name.mayor{color:#ff9d8a;border-color:#8a4a44}
+#txt{font-family:var(--serif);font-size:clamp(16px,2.4vw,19px);line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+#txt.nar{color:#cfcae6;font-weight:500}
+#txt .wh{font-size:.8em;color:var(--muted);letter-spacing:.06em;margin-right:.4em}
+#nx{position:absolute;right:14px;bottom:8px;color:var(--gold);font-size:12px;opacity:0;animation:blink 1.2s infinite}
+#nx.on{opacity:1}
+@keyframes blink{50%{transform:translateY(3px);opacity:.3}}
+[hidden]{display:none!important}
+#choices{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+#choices .pr{font-family:var(--serif);color:var(--muted);font-size:14px;letter-spacing:.08em;margin-bottom:2px}
+#choices button{text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-family:var(--serif);font-size:clamp(15px,2.3vw,18px);line-height:1.6;transition:border-color .15s,background .15s,transform .1s}
+#choices button:hover,#choices button:focus-visible{border-color:var(--gold);background:#262a58;outline:none}
+#choices button:active{transform:scale(.99)}
+#choices button b{color:var(--gold);margin-right:.6em;font-family:var(--sans);font-weight:500;font-size:.85em}
+.screen{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;border-radius:14px;background:rgba(8,9,26,.94);animation:fadein .5s both}
+.screen[hidden]{display:none}
+#title,#end{inset:0;background:var(--bg);border:1px solid var(--line);z-index:40}
+.screen h1{text-shadow:0 2px 14px rgba(8,9,26,.85),0 0 3px rgba(8,9,26,.7);font-family:var(--serif);font-weight:700;font-size:clamp(26px,6.5vw,46px);line-height:1.45;letter-spacing:.14em;margin:0 0 6px;text-wrap:balance}
+.screen .sub{text-shadow:0 1px 8px rgba(8,9,26,.9);color:#d9d4ee;letter-spacing:.2em;font-size:13px;margin-bottom:28px}
+.screen .big{font-family:var(--serif);font-size:clamp(24px,6vw,38px);letter-spacing:.3em;color:var(--gold);margin:0}
+.screen .mid{font-family:var(--serif);font-size:clamp(17px,3.8vw,24px);letter-spacing:.2em;margin:.3em 0 0}
+.btns{display:flex;flex-direction:column;gap:10px;width:min(280px,100%)}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-family:var(--serif);letter-spacing:.2em;font-size:16px}
+.btn:hover,.btn:focus-visible{border-color:var(--gold);outline:none}
+.btn.pri{background:var(--gold);color:#1b1630;border-color:var(--gold);font-weight:700}
+.btn.sm{font-size:13px;letter-spacing:.08em;padding:6px 14px}
+.hint{margin-top:22px;font-size:12px;color:var(--muted);letter-spacing:.06em;max-width:32em}
+#tcard{inset:0;background:var(--bg);border:1px solid var(--line);z-index:50;cursor:pointer}
+#tcard h1{animation:fadein 1.4s both}
+#card{background:var(--bg);animation:none}
+#card>*{animation:fadein .6s both}
+#title h1{margin-bottom:34px}
+#intro,#tcard,#gate{animation:none}
+#gate{inset:0;background:var(--bg);border:1px solid var(--line);z-index:70;cursor:pointer}
+#gate .gh{margin:0;font-family:var(--serif);font-size:16px;letter-spacing:.3em;color:var(--gold);animation:blinkH 2.4s ease-in-out infinite}
+#intro:not(.run) .il{animation:none}
+#intro{inset:0;background:var(--bg);border:1px solid var(--line);z-index:60;cursor:pointer;gap:0}
+#intro .ip{display:flex;flex-direction:column;gap:2.2em;font-family:var(--serif);font-size:clamp(15px,3.8vw,26px);line-height:2.1;letter-spacing:.08em}
+#intro .il{margin:0;opacity:0;transform:translateY(6px);animation:ilIn 1.6s ease forwards;animation-delay:var(--d)}
+#intro.skip .il{animation-duration:.01s;animation-delay:0s}
+@keyframes ilIn{to{opacity:1;transform:none}}
+#intro .ih{margin:3em 0 0;font-size:13px;letter-spacing:.3em;color:var(--gold);animation:blinkH 2.4s ease-in-out infinite}
+@keyframes blinkH{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){#intro .il{animation-duration:.01s;animation-delay:0s}}
+.panel{position:absolute;inset:0;z-index:70;border:1px solid var(--line);background:rgba(8,9,26,.97);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;min-height:0;animation:fadein .25s both}
+.panel[hidden]{display:none}
+.panel header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-family:var(--serif);letter-spacing:.14em}
+.panel .body{overflow:auto;min-height:0;flex:1;padding-right:4px}
+.lg{padding:8px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:15px;line-height:1.8;overflow-wrap:anywhere}
+.lg .w{display:block;font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.lg.asa .w{color:var(--gold)} .lg.yoru .w{color:var(--violet)}
+.lg.nar{color:#cfcae6} .lg.pick{color:var(--gold)}
+.as{display:grid;grid-template-columns:1fr;gap:4px;margin:10px 0}
+.ar{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;min-width:0}
+.ar code{font:12px ui-monospace,Menlo,monospace;color:var(--gold);flex:none}
+.ar span{min-width:0;overflow-wrap:anywhere}
+.ar.ok .st{color:#8fe0a3}
+.ph3{font-family:var(--serif);font-size:15px;letter-spacing:.12em;margin:18px 0 4px;color:var(--gold)}
+.cv{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.cv .bar{flex:1;align-self:center;height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;min-width:40px}
+.cv .bar i{display:block;height:100%;background:var(--gold)}
+.st{flex:none;font-size:12px;color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);line-height:1.8}
+@media (max-width:480px){#bar .ttl{display:none}#bar{justify-content:center}#bar nav{gap:3px;justify-content:center;flex-wrap:nowrap}.chip{padding:2px 7px;font-size:11.5px}}
+
+/* ---- エンドロール ---- */
+#roll{container-type:size;display:flex;align-items:center;justify-content:center;padding:0;background:#04050d;z-index:60;border-radius:14px;overflow:hidden}
+#roll[hidden]{display:none}
+#roll .fr{position:relative;width:100%;width:min(100cqw,177.78cqh);aspect-ratio:16/9;overflow:hidden;background:#0a0b1c;container-type:inline-size}
+#roll .lay{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+#roll .lay.on{opacity:1}
+#roll .lay>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+#roll .lay.on>img.bg{animation:rkb 12s linear forwards}
+#roll .lay.on.alt>img.bg{animation-name:rkb2}
+@keyframes rkb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1%,-.6%)}}
+@keyframes rkb2{from{transform:scale(1.08) translate(1%,0)}to{transform:scale(1)}}
+#roll .lay>img.sp{position:absolute;bottom:0;transform:translateX(-50%);max-width:none;opacity:0;animation:rsp 1.2s .5s ease forwards;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
+@keyframes rsp{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+#roll .lay .dim{position:absolute;inset:0;background:rgba(5,6,16,.62)}
+#roll .lay .gr{position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(transparent,rgba(5,6,16,.78))}
+#roll .cap{position:absolute;left:4cqw;bottom:3.2cqw;font-family:var(--serif);color:#f3ead0;letter-spacing:.18em;font-size:clamp(11px,2.6cqw,22px);text-shadow:0 1px 8px rgba(0,0,0,.9);opacity:0;animation:rfi 1.2s .6s ease forwards}
+#roll .lab{position:absolute;left:4cqw;top:3.4cqw;font-family:var(--serif);color:#fff;background:none;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.6);letter-spacing:.12em;font-size:clamp(10px,2.2cqw,18px);padding:0;opacity:0;animation:rfi 1s .5s ease forwards}
+@keyframes rfi{from{opacity:0}to{opacity:1}}
+#roll .cr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:var(--serif);color:#f6efdc;text-shadow:0 2px 14px rgba(0,0,0,.85);opacity:0;animation:rfi 1.3s .5s ease forwards}
+#roll .cr .h{color:var(--gold);letter-spacing:.35em;font-size:clamp(11px,2.5cqw,20px);margin-bottom:2.2cqw}
+#roll .cr .n{letter-spacing:.2em;line-height:1.7;font-size:clamp(17px,5cqw,40px);font-weight:700}
+#roll .cr .n small{display:block;font-size:.55em;font-weight:400;letter-spacing:.16em;color:#d9d1ee}
+#roll .cr.thx .h{font-size:clamp(14px,3.6cqw,30px);margin-bottom:2.6cqw}
+#roll .cr.thx .n{font-size:clamp(14px,3.6cqw,30px);font-weight:600}
+#roll .ttl{position:absolute;left:5cqw;top:50%;transform:translateY(-50%);font-family:var(--serif);font-weight:700;color:#fff6dc;letter-spacing:.16em;line-height:1.5;font-size:clamp(20px,5.8cqw,48px);text-shadow:0 2px 16px rgba(8,9,26,.9);opacity:0;animation:rfi 1.4s .6s ease forwards}
+#roll .skip{position:absolute;right:max(10px,env(safe-area-inset-right,0px));top:10px;z-index:3;background:rgba(10,11,28,.6);color:#d9d1ee;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:.4em 1.1em;font-size:12px;font-family:var(--sans);cursor:pointer;opacity:.75}
+#roll .skip:hover{opacity:1}
+#roll .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);width:0;z-index:2;opacity:.55}
+
+
+</style>
+
+<div id="app">
+  <div id="bar">
+    <span class="ttl">夢売りの町と夜明けの盗賊</span>
+    <nav><button class="chip" id="bVoice" aria-pressed="true">音声 ON</button><button class="chip" id="bBgm" aria-pressed="true">BGM ON</button><button class="chip" id="bAuto" aria-pressed="false">オート OFF</button><button class="chip" id="bLog">ログ</button><button class="chip" id="bMenu">タイトル</button></nav>
+  </div>
+
+  <section id="stage" data-sp="none">
+    <div id="bgwrap"></div>
+    <div class="slot" id="sMayor"></div>
+    <div class="slot" id="sGirl"></div>
+    <div class="slot" id="sNpc"></div>
+    <div class="slot" id="sAsa"></div>
+    <div class="slot" id="sYoru"></div>
+    <div id="vig"></div>
+    <div id="cap"></div>
+    <div id="chl"></div>
+
+    <div class="screen" id="card" hidden></div>
+
+    <div class="panel" id="logp" hidden>
+      <header><span>これまでの会話</span><button class="chip" data-close="logp">閉じる</button></header>
+      <div class="body" id="logb"></div>
+    </div>
+    <div class="panel" id="imgp" hidden>
+      <header><span>素材の差し込み</span><button class="chip" data-close="imgp">閉じる</button></header>
+      <div class="body">
+        <p class="note">画像がない箇所は仮の絵で表示されます。ファイル名（拡張子を除く）を下の名前に合わせて選ぶと、その場で差し替わります（この端末のブラウザ内に保存）。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">
+          <label class="btn sm" style="cursor:pointer">画像を選ぶ（複数可）<input type="file" id="fIn" accept="image/*" multiple hidden></label>
+          <button class="btn sm" id="bClr">読み込んだ画像を全て外す</button>
+        </div>
+        <div id="imgl"></div>
+        <p class="note" id="imgmsg"></p>
+        <h3 class="ph3">音声・BGM（確認用）</h3>
+        <p class="note">ファイル名にID（例 <code>01-02-03</code>、選択肢は <code>01-01A-01</code>）が入っていれば自動で割り当てます。ID の後ろの文字や前にハッシュが付いていても構いません。BGM はファイル名に曲名（<code>market_day</code> など）を含めてください。wav / mp3 などそのまま使えます。ここで読み込んだものはこの端末のブラウザにだけ保存され、他の人には共有されません。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">
+          <label class="btn sm" style="cursor:pointer">音声・BGMを選ぶ（複数可）<input type="file" id="aIn" accept="audio/*,.wav,.mp3,.ogg,.m4a" multiple hidden></label>
+          <label class="btn sm" style="cursor:pointer">フォルダごと選ぶ<input type="file" id="aDir" webkitdirectory multiple hidden></label>
+          <button class="btn sm" id="aClr">読み込んだ音声を全て外す</button>
+        </div>
+        <p class="note" id="amsg"></p>
+        <div id="acov"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tb" aria-live="polite">
+    <div id="name"></div>
+    <div id="txt"></div>
+    <div id="choices" hidden></div>
+    <span id="nx">▼</span>
+  </section>
+    <div class="screen" id="title">
+      <h1>夢売りの町と<br>夜明けの盗賊</h1>
+      <div class="btns">
+        <button class="btn pri" id="bStart">はじめから</button>
+        <button class="btn" id="bCont" hidden>つづきから</button>
+        <button class="btn" id="bRoll" hidden>エンドロール</button>
+        
+      </div>
+      <p class="hint">画面タップ／Space／Enter で進行　・　選択肢は 1 2 3 キーでも選べます</p>
+    </div>
+    <div class="screen" id="end" hidden>
+      <p class="big">おわり</p>
+      <p class="mid">夜は、終わった。</p>
+      <div class="btns" style="margin-top:28px">
+        <button class="btn pri" id="bAgain">もう一度</button>
+        <button class="btn" id="bBack">タイトルへ</button>
+      </div>
+    </div>
+    <div class="screen" id="roll" hidden>
+      <div class="fr" id="rfr"><div class="lay" id="rL0"></div><div class="lay" id="rL1"></div><div class="bar" id="rbar"></div></div>
+      <button class="skip" id="rskip">スキップ</button>
+    </div>
+    <div class="screen" id="tcard" hidden>
+      <h1>夢売りの町と<br>夜明けの盗賊</h1>
+    </div>
+    <div class="screen" id="gate" role="button" tabindex="0" aria-label="タップして進む"><p class="gh">タップして進む</p></div>
+    <div class="screen" id="intro" role="button" tabindex="0" aria-label="タップして進む">
+      <div class="ip">
+        <p class="il" style="--d:0.6s">盗賊のアサと、黒猫のヨル。</p>
+        <p class="il" style="--d:2.6s">ふたりは、まだ見ぬ景色と、<br>ちょっとした宝物を探して旅をしている。</p>
+        <p class="il" style="--d:5.2s">ある日、ふたりがたどり着いたのは、<br>人々が夢を瓶に詰めて<br>売り買いする、不思議な町。</p>
+      </div>
+      <p class="ih" id="ih" hidden>タップではじめる</p>
+    </div>
+</div>
+
+<script>
+const STORY=[{"t":"ch","title":"第一章　昼と宵の口"},{"t":"bg","k":"market_day"},{"t":"spr","k":"cast_off"},{"t":"n","x":"朝。夢売りの町は、露店の呼び声で目を覚ます。大通りには「夢市場」が立ち、色とりどりの小瓶が軒先にずらりと吊るされている。瓶の中では、眠りのあいだに抜き取られた夢の光が、蛍のように揺れている。","v":"01-01-01"},{"t":"spr","k":"cast_on"},{"t":"n","x":"アサは旅人の外套をまとい、人波の中を歩いていく。その右肩には、黒猫のヨルが当たり前の顔で乗っている。","v":"01-01-02"},{"t":"s","who":"アサ","x":"人が多いね。夜の仕事の下見のつもりだったけど、少し楽しくなってきた","v":"01-01-03"},{"t":"s","who":"ヨル","x":"浮かれるな。目的を忘れたら、猫の俺が代わりに思い出す羽目になる","v":"01-01-04"},{"t":"s","who":"アサ","x":"頼もしいね","v":"01-01-05"},{"t":"s","who":"ヨル","x":"皮肉だ。察しろ","e":"unamused","v":"01-01-06"},{"t":"spr","k":"npc:shop"},{"t":"n","x":"露店の店主が、威勢よく声をかけてくる。","v":"01-01-07"},{"t":"s","who":"店主","x":"いらっしゃい！ 今朝入荷の『海辺の休日』、金貨二枚だよ。幸せな夢ってのはね、日持ちもいいんだ","v":"01-01-08"},{"t":"n","x":"アサは足を止めて、瓶の中の小さな光をのぞきこんだ。","v":"01-01-09"},{"t":"choice","id":"1.①","prompt":"夢の瓶を見て、何と言う？","opts":[{"label":"「誰かの一日が、瓶の中にある」","body":[{"t":"s","who":"ヨル","x":"その誰かは、金貨二枚で売られてるがな","e":"unamused","v":"01-01A-02"},{"t":"s","who":"アサ","x":"……そうだね。だからこそ、きれいなのが、悔しいんだ","e":"resolve","v":"01-01A-03"}]},{"label":"「いくらするの？」","body":[{"t":"s","who":"店主","x":"さっきも言ったろう、金貨二枚！ 兄さん、買うかい？","v":"01-01B-02"},{"t":"s","who":"ヨル","x":"買うな。うちの全財産は、パン三つ分だ","e":"unamused","v":"01-01B-03"},{"t":"s","who":"アサ","x":"……パン三つだと、夢には届かないね","e":"uneasy","v":"01-01B-04"}]},{"label":"瓶を、そっと揺らしてみる","body":[{"t":"s","who":"ヨル","x":"触るな。金貨二枚だぞ","e":"unamused","v":"01-01C-02"},{"t":"s","who":"アサ","x":"揺らしただけだよ。光が、少し笑った気がして","v":"01-01C-03"},{"t":"s","who":"店主","x":"お客さん！ 割ったら弁償だよ！","v":"01-01C-04"}]}],"lv":["01-01A-01","01-01B-01","01-01C-01"]},{"t":"spr","k":"npc:"},{"t":"n","x":"そのとき、市場の端がざわついた。黒い外套の徴収人たちが、粗末な家の戸口から、ひとつのランタンを引きずり出している。ランタンの中で暴れる黄金色の光を、黒い袋の口に押しつけ、無理やり吸い込ませていく。","v":"01-02-01"},{"t":"spr","k":"npc:man"},{"t":"s","who":"男","x":"お願いです。それだけは……娘の夢なんです","v":"01-02-02"},{"t":"spr","k":"npc:collector"},{"t":"s","who":"徴収人","x":"市長様への税だ。文句があるなら、屋敷へ言いに行くがいい","v":"01-02-03"},{"t":"choice","id":"1.②","prompt":"この光景を前に、どうする？","opts":[{"label":"一歩、前に出る","body":[{"t":"s","who":"ヨル","x":"やめろ、アサ。今ここで騒げば、夜の仕事が台無しだ","mod":"爪を立てて","e":"angry","v":"01-02A-02"},{"t":"s","who":"アサ","x":"でも、あの人の娘の夢が……","e":"uneasy","v":"01-02A-03"},{"t":"s","who":"ヨル","x":"だからこそだ。今日だけ堪えろ。明日の朝には、全部返してやれる","v":"01-02A-04"}]},{"label":"拳を握って、耐える","body":[{"t":"s","who":"ヨル","x":"……よく堪えた","e":"soft","v":"01-02B-02"},{"t":"s","who":"アサ","x":"堪えたんじゃない。後に取っておいただけだよ","e":"neutral","v":"01-02B-03"},{"t":"s","who":"ヨル","x":"それを堪えるって言うんだ。素直に認めろ","e":"unamused","v":"01-02B-04"}]},{"label":"ヨルを見る","body":[{"t":"s","who":"ヨル","x":"……今は、何もできない","v":"01-02C-02"},{"t":"s","who":"アサ","x":"わかってる。でも、見ていたかったんだ","e":"uneasy","v":"01-02C-03"},{"t":"s","who":"ヨル","x":"見ておけ。夜になったら、忘れられなくなる","v":"01-02C-04"}]}],"lv":["01-02A-01","01-02B-01","01-02C-01"]},{"t":"s","who":"アサ","x":"……だから、夜に取り返すんだ","e":"resolve","v":"01-03-01"},{"t":"bg","k":"workshop"},{"t":"spr","k":"npc:craft"},{"t":"n","x":"市場を抜けた裏通りに、小さなランタン工房があった。白い髭の老人が、手のひらほどの器を布で磨いている。壁いっぱいに、大小さまざまな星屑のランタンが並んでいる。","v":"01-03-02"},{"t":"s","who":"職人","x":"旅の方かい。珍しいね、この裏通りまで来るなんて","v":"01-03-03"},{"t":"s","who":"アサ","x":"蓋をあけたら、夢はどうなるんですか？","v":"01-03-04"},{"t":"s","who":"職人","x":"空へ還るのさ。町のランタンは、みんな親ランタンの分け身だ。夢はちゃんと、持ち主の家へ帰る。昔は祭りの夜に、町じゅうで蓋をあけたもんだ","v":"01-03-05"},{"t":"s","who":"職人","x":"……今じゃ、誰も蓋をあけやしない。金貨のほうが、大事になっちまったのさ","v":"01-03-06"},{"t":"s","who":"アサ","x":"空へ、還る……","e":"neutral","v":"01-03-07"},{"t":"s","who":"ヨル","x":"……覚えとけ、アサ","v":"01-03-08"},{"t":"bg","k":"tower_day"},{"t":"n","x":"町の中央、古い時計塔。長い螺旋階段を登りきると、風が頬を打つ。眼下に、夢売りの町が広がっていた。大通りには黄金色の光があふれ、路地の窓辺には黒紫の灯りが点々と濁っている。丘の上には、市長の屋敷がまぶしいほどの金色に輝いている。","v":"01-03-09"},{"t":"s","who":"アサ","x":"金色の海に浮かぶ、黒い島みたいだ","e":"neutral","v":"01-03-10"},{"t":"s","who":"ヨル","x":"詩はあとだ。……見ろ、あの屋敷。門に二人、庭に四人、屋根にも二人","e":"alert","v":"01-03-11"},{"t":"s","who":"ヨル","x":"衛兵の交代は、鐘が三つ鳴ったあとだ。覚えとけ","e":"alert","v":"01-03-12"},{"t":"bg","k":"alley_day"},{"t":"spr","k":"girl"},{"t":"n","x":"大通りから一本入っただけで、町の様子は一変した。ひび割れた石畳。低い軒。窓辺のランタンは、どれもくすんだ黒紫色に濁っている。路地の突き当たりで、小さな女の子が石ころを一列に並べていた。そこへ、髪をひとつに結った若い母親が、紙包みを抱えて戻ってくる。","v":"01-03-13"},{"t":"spr","k":"npc:mother"},{"t":"s","who":"母親","x":"ほら、パンを買ってきたよ。……ね、笑ってごらん","v":"01-03-14"},{"t":"s","who":"少女","x":"夢を見ないと、笑い方、忘れちゃった","v":"01-03-15"},{"t":"n","x":"母親の笑顔が、かすかにひび割れた。","v":"01-03-16"},{"t":"choice","id":"1.③","prompt":"少女に、何をする？","opts":[{"label":"道端の花を、そっと置く","body":[{"t":"s","who":"少女","x":"……お花、くれるの？","v":"01-03A-02"},{"t":"s","who":"アサ","x":"うん。夢のかわりにはならないけど、少しだけ、きれいなものを","v":"01-03A-03"},{"t":"s","who":"ヨル","x":"……お前は、そういうことを、平気でやるな","e":"unamused","v":"01-03A-04"}]},{"label":"石ころを、一緒に並べる","body":[{"t":"s","who":"少女","x":"……お兄ちゃん、並べ方、下手","v":"01-03B-02"},{"t":"s","who":"アサ","x":"えっ。……ここ、変かな？","e":"surprise","v":"01-03B-03"},{"t":"s","who":"少女","x":"うん。ここは、大きい順なの","v":"01-03B-04"},{"t":"s","who":"ヨル","x":"ガキに負けるなよ、アサ","v":"01-03B-05"}]},{"label":"少し離れて、見守る","body":[{"t":"s","who":"ヨル","x":"……行かないのか","v":"01-03C-02"},{"t":"s","who":"アサ","x":"うん。今の僕が言える言葉は、まだ何もないから","e":"neutral","v":"01-03C-03"},{"t":"s","who":"ヨル","x":"それがわかってるだけ、上等だ","v":"01-03C-04"}]}],"lv":["01-03A-01","01-03B-01","01-03C-01"]},{"t":"s","who":"ヨル","x":"……アサ","v":"01-04-01"},{"t":"s","who":"アサ","x":"うん。夜に、行こう","v":"01-04-02"},{"t":"bg","k":"alley_night"},{"t":"n","x":"日が沈み、町じゅうの窓辺で星屑のランタンが灯りはじめる。夜。二人は、昼に歩いた路地裏へ戻ってきた。突き当たりの家の戸が、わずかに開いている。中から、かすれた泣き声が漏れてくる。","v":"01-04-03"},{"t":"bg","k":"cg_girlroom"},{"t":"spr","k":"cast_off"},{"t":"n","x":"薄い毛布にくるまった少女が、眠りながらうなされている。額から立ちのぼる光は、冷たい黒紫に濁っていた。枕元で、母親が空のランタンを抱えて肩を落としている。","v":"01-04-04"},{"t":"spr","k":"npc:mother"},{"t":"s","who":"母親","x":"昼間の、旅の方……？ この子の夢は、先月の税で持っていかれました。それからずっと、毎晩こうなんです","v":"01-04-05"},{"t":"choice","id":"1.④","prompt":"母親に、何と言う？","opts":[{"label":"「夜明けまでに、返します」","body":[{"t":"s","who":"母親","x":"……どういう、ことですか","v":"01-04A-02"},{"t":"s","who":"ヨル","x":"おい、約束するなよ。失敗したらどうする","e":"unamused","v":"01-04A-03"},{"t":"s","who":"アサ","x":"失敗しないための、君だろ","e":"resolve","v":"01-04A-04"}]},{"label":"「必ず、取り戻します」","body":[{"t":"s","who":"母親","x":"……あなた方は、一体……","v":"01-04B-02"},{"t":"s","who":"ヨル","x":"大きく出たな。……責任は取れよ、アサ","e":"unamused","v":"01-04B-03"},{"t":"s","who":"アサ","x":"もちろん。君と二人でね","v":"01-04B-04"}]},{"label":"少女の額に、手をかざす","body":[{"t":"s","who":"母親","x":"……？","v":"01-04C-02"},{"t":"s","who":"ヨル","x":"……こいつは、口下手なんだ。許してやってくれ","v":"01-04C-03"},{"t":"s","who":"アサ","x":"そんな言い方、ひどいな","v":"01-04C-04"}]}],"lv":["01-04A-01","01-04B-01","01-04C-01"]},{"t":"bg","k":"girl_night"},{"t":"spr","k":"cast_on"},{"t":"spr","k":"npc:mother"},{"t":"n","x":"ヨルは少女の枕元に座り、黒紫の光をじっと見つめた。尻尾が、ほんのわずかに揺れる。","v":"01-05-01"},{"t":"s","who":"ヨル","x":"……冷たい光だな","mod":"独り言のように","v":"01-05-02"},{"t":"n","x":"アサは立ち上がり、窓の向こうにそびえる屋敷を見上げた。窓という窓が、まばゆい金色に染まっている。","v":"01-05-03"},{"t":"s","who":"アサ","x":"行こう、ヨル。夜が明けるまでに、町の夢を全部取り返す","e":"resolve","v":"01-05-04"},{"t":"s","who":"ヨル","x":"へいへい。……やるからには、きっちり盗むぞ、アサ","e":"unamused","v":"01-05-05"},{"t":"ch","title":"第二章　潜入"},{"t":"bg","k":"gate_night"},{"t":"n","x":"夜が深くなったころ、二人は市長の屋敷の前にたどり着いた。高い鉄柵の向こうで、黄金色のランタンが何百と吊るされ、庭全体を昼のように照らしている。門には槍を持った衛兵が二人、彫像のように立っている。","v":"02-01-01"},{"t":"n","x":"二人は柵の影にしゃがみこんだ。","v":"02-01-02"},{"t":"s","who":"ヨル","x":"見ろ、この無駄な明るさ。町中の夢を、庭の飾りにしてやがる","mod":"小声","v":"02-01-03"},{"t":"s","who":"アサ","x":"ひどいな。あの光のひとつひとつが、誰かの眠りなのに","e":"resolve","v":"02-01-04"},{"t":"s","who":"ヨル","x":"ああ。……取り返す夢が、それだけあるってことだ","mod":"小声","v":"02-01-05"},{"t":"s","who":"アサ","x":"前向きだね、君にしては","v":"02-01-06"},{"t":"s","who":"ヨル","x":"皮肉だ","e":"unamused","v":"02-01-07"},{"t":"n","x":"ヨルは尻尾で地面を一度叩いた。アサは夜空を見上げる。厚い雲が、空の半分を覆っていた。二人の考えは、いつものように、少しだけ違う方を向いている。","v":"02-01-08"},{"t":"choice","id":"2.①","prompt":"屋敷への入り方","opts":[{"label":"アサの作戦「月が昇るのを待つ」","body":[{"t":"s","who":"アサ","x":"雲が切れるのを待とう。月が出れば、みんな空を見る。その隙に、屋根から入るんだ。夜は、僕らの味方だよ","e":"resolve","v":"02-01A-02"},{"t":"s","who":"ヨル","x":"……お前な。それは作戦じゃなくて、願掛けだ","mod":"小声","e":"unamused","v":"02-01A-03"},{"t":"s","who":"アサ","x":"でも、だいたい当たるよ、僕の願掛けは","v":"02-01A-04"},{"t":"s","who":"ヨル","x":"外れたら、俺が噛む","e":"unamused","v":"02-01A-05"},{"t":"s","who":"アサ","x":"うん、いいよ","v":"02-01A-06"},{"t":"bg","k":"roof_moon"},{"t":"n","x":"雲の端が、少しずつ銀色に縁どられる。やがて風が雲をちぎり、まるい月が顔を出した。衛兵たちが、思わず空を見上げる。","v":"02-01A-07"},{"t":"s","who":"ヨル","x":"……くそ。本当に出やがった","mod":"小声","e":"surprise","v":"02-01A-08"},{"t":"s","who":"アサ","x":"ほらね。行こう","v":"02-01A-09"},{"t":"bg","k":"corridor"},{"t":"n","x":"二人は樫の木を伝って塀を越え、屋根へ跳び、二階の窓から屋敷に滑りこんだ。長い廊下を進んでいくと、角の向こうから、見回りの衛兵の足音が近づいてくる。","v":"02-01A-10"},{"t":"choice","id":"2.①-a","prompt":"衛兵が近づいてきた。どうする？","opts":[{"label":"花瓶の陰に隠れる","body":[{"t":"s","who":"ヨル","x":"そこでいい。動くなよ。……息も、あまりするな","mod":"小声","e":"alert","v":"02-01AA-02"},{"t":"s","who":"アサ","x":"それは、無理だよ","mod":"小声","e":"neutral","v":"02-01AA-03"}]},{"label":"ヨルに任せる","body":[{"t":"s","who":"ヨル","x":"……お前、人任せが早いな","mod":"小声","e":"unamused","v":"02-01AB-02"},{"t":"s","who":"アサ","x":"得意な方に任せるのが、いい作戦だって、君が言ったんだ","mod":"小声","v":"02-01AB-03"},{"t":"s","who":"ヨル","x":"言ってねえ","e":"unamused","v":"02-01AB-04"}]},{"label":"近くの扉の鍵を試す","body":[{"t":"s","who":"アサ","x":"あ、開きそう。……あ、だめだ、固い","mod":"小声","v":"02-01AC-02"},{"t":"s","who":"ヨル","x":"間に合わねえぞ！ 花瓶の陰だ！","mod":"小声","e":"alert","v":"02-01AC-03"}]}],"lv":["02-01AA-01","02-01AB-01","02-01AC-01"]},{"t":"spr","k":"npc:guard"},{"t":"n","x":"ヨルがアサの肩から滑り降りて、廊下の真ん中へ悠々と歩み出た。衛兵の足が止まる。","v":"02-02-01"},{"t":"s","who":"衛兵","x":"……猫？","v":"02-02-02"},{"t":"n","x":"ヨルはわざとらしく「にゃあ」と鳴き、くるりと身をひるがえして廊下の反対側へ駆けだす。衛兵たちは「待て」と叫んで、猫を追って消えていった。しばらくして、ヨルが何食わぬ顔で戻ってくる。","v":"02-02-03"},{"t":"spr","k":"npc:"},{"t":"s","who":"アサ","x":"助かったよ、ヨル","mod":"小声","v":"02-02-04"},{"t":"s","who":"ヨル","x":"貸しにしとく。……最上階は、こっちだ","mod":"小声","v":"02-02-05"}]},{"label":"ヨルの作戦「影の下を行く」","body":[{"t":"s","who":"ヨル","x":"鐘が三つ鳴るのを待つ。交代の間、裏の排水路が空く。そこから入る","mod":"小声","e":"alert","v":"02-01B-02"},{"t":"s","who":"アサ","x":"正面から入るほうが、ずっと絵になるのに","v":"02-01B-03"},{"t":"s","who":"ヨル","x":"絵になって捕まったら、元も子もないだろ。お前の死に際の詩まで聞かされるのは、ごめんだ","e":"unamused","v":"02-01B-04"},{"t":"bg","k":"drain"},{"t":"n","x":"遠くで、鐘が一つ、二つ、三つ鳴る。衛兵たちが持ち場を離れた。二人は屋敷の裏手へ回り、草に隠れた鉄の格子の下の、暗い排水路へ潜りこむ。","v":"02-01B-05"},{"t":"n","x":"水路の中は、湿った石の匂いがした。灯りはなく、足元がほとんど見えない。","v":"02-01B-06"},{"t":"choice","id":"2.①-b","prompt":"暗い排水路で、どうする？","opts":[{"label":"「実は、暗いところが苦手でね」","body":[{"t":"s","who":"ヨル","x":"……今さらかよ。早く言え","mod":"小声","v":"02-01BA-02"},{"t":"s","who":"アサ","x":"言ったら、君が笑うと思って","v":"02-01BA-03"},{"t":"s","who":"ヨル","x":"笑わねえよ。尻尾でも握っとけ","v":"02-01BA-04"},{"t":"s","who":"アサ","x":"……ありがとう","v":"02-01BA-05"}]},{"label":"小声で、詩を口ずさむ","body":[{"t":"s","who":"アサ","x":"闇は、まだ光を知らないだけの、静かな夜明け前……","mod":"小声","e":"neutral","v":"02-01BB-02"},{"t":"s","who":"ヨル","x":"うるせえ。足音がかき消されるのは助かるが、お前の詩で別の意味で気が散る","mod":"小声","e":"unamused","v":"02-01BB-03"},{"t":"s","who":"アサ","x":"じゃあ、続きは屋敷を出てからにするよ","v":"02-01BB-04"}]},{"label":"黙って、ヨルについていく","body":[{"t":"s","who":"ヨル","x":"……やけに静かだな","mod":"小声","e":"alert","v":"02-01BC-02"},{"t":"s","who":"アサ","x":"君の背中だけ見てれば、大丈夫な気がして","mod":"小声","v":"02-01BC-03"},{"t":"s","who":"ヨル","x":"……そういうことは、明るいところで言え","e":"unamused","v":"02-01BC-04"}]}],"lv":["02-01BA-01","02-01BB-01","02-01BC-01"]},{"t":"n","x":"排水路は、地下の貯蔵庫へ、そこから階段へ、そして最上階へと続いていた。二人はほとんど人目に触れず、屋敷の奥へたどり着いた。","v":"02-03-01"}]}],"lv":["02-01A-01","02-01B-01"]},{"t":"bg","k":"corridor"},{"t":"cap","x":"最上階の廊下"},{"t":"n","x":"二人は最上階の廊下の突き当たり、市長の寝室の扉の前の曲がり角にたどり着いた。扉の隙間から、黄金色の光があふれている。そのとき、廊下の反対側から、話し声が近づいてきた。洗濯物を抱えた使用人が二人。","v":"02-04-01"},{"t":"n","x":"二人は、柱の陰に身を寄せた。","v":"02-04-02"},{"t":"s","who":"ヨル","x":"そこでいい。……少し、聞いておけ","mod":"小声","e":"alert","v":"02-04-03"},{"t":"spr","k":"npc:maid"},{"t":"s","who":"使用人A","x":"市長様は、もうお休みなのか","v":"02-04-04"},{"t":"spr","k":"npc:maid2"},{"t":"s","who":"使用人B","x":"ああ。夢を召し上がるのにお忙しいんでね。いったん眠ったら、夜が明けるまで、雷が落ちたって起きやしないよ","v":"02-04-05"},{"t":"spr","k":"npc:maid"},{"t":"s","who":"使用人A","x":"いいご身分だ","v":"02-04-06"},{"t":"spr","k":"npc:maid2"},{"t":"s","who":"使用人B","x":"まったくだ。……さあ、洗濯場へ急ごう","v":"02-04-07"},{"t":"n","x":"使用人たちが去っていく。ヨルの耳が、ぴくりと動いた。","v":"02-04-08"},{"t":"spr","k":"npc:"},{"t":"s","who":"ヨル","x":"……聞いたな","mod":"小声","e":"alert","v":"02-04-09"},{"t":"s","who":"アサ","x":"うん。夜明けまでは、起きない","mod":"小声","e":"neutral","v":"02-04-10"},{"t":"s","who":"ヨル","x":"逆に言えば、夜明けまでだ","v":"02-04-11"},{"t":"cap","x":"寝室の前"},{"t":"n","x":"二人は、市長の寝室の扉の前に立った。扉の隙間から、あふれるほどの黄金色の光がこぼれている。まばゆいのに、どこか温度のない光だった。","v":"02-04-12"},{"t":"s","who":"ヨル","x":"いいか、アサ。ここから先は、お前の詩も、俺の皮肉も、役に立たないかもしれない","mod":"小声","v":"02-04-13"},{"t":"choice","id":"2.②","prompt":"扉の前で、最後に何と言う？","opts":[{"label":"「それでも、行くよ。君と一緒なら」","body":[{"t":"s","who":"ヨル","x":"……恥ずかしいことを、さらっと言うな","mod":"小声","e":"unamused","v":"02-04A-02"},{"t":"s","who":"アサ","x":"本当のことだよ","v":"02-04A-03"},{"t":"s","who":"ヨル","x":"それが、一番始末に悪い","e":"unamused","v":"02-04A-04"}]},{"label":"「怖くないと言えば、嘘になる」","body":[{"t":"s","who":"ヨル","x":"……正直でいい。怖くない奴は、ここで足をすくませる","mod":"小声","v":"02-04B-02"},{"t":"s","who":"アサ","x":"君は、怖くないの？","e":"uneasy","v":"02-04B-03"},{"t":"s","who":"ヨル","x":"……少しはな。猫だって、怖いもんは怖い","e":"soft","v":"02-04B-04"}]},{"label":"「帰ったら、夜明けの詩を聞いてよ」","body":[{"t":"s","who":"ヨル","x":"……帰れたらな","mod":"小声","v":"02-04C-02"},{"t":"s","who":"アサ","x":"帰るよ。絶対","v":"02-04C-03"},{"t":"s","who":"ヨル","x":"じゃあ、聞いてやらなくもない。短くしろよ","e":"unamused","v":"02-04C-04"}]}],"lv":["02-04A-01","02-04B-01","02-04C-01"]},{"t":"s","who":"ヨル","x":"……行くぞ、相棒","mod":"小声","v":"02-05-01"},{"t":"n","x":"アサは、静かに扉を押し開けた。","v":"02-05-02"},{"t":"ch","title":"第三章　夢の中へ"},{"t":"bg","k":"bedroom_night"},{"t":"n","x":"市長の寝室は、息をのむほど広かった。壁という壁に、同じ大きさの星屑のランタンが整然と並び、どれもまばゆい黄金色に輝いている。部屋の中央の天蓋つきの寝台で、一人の男が眠っていた。市長だった。眠っていても、口元には傲慢そうな皺が刻まれている。その額から立ちのぼる光は、目がくらむほどの黄金色だった。","v":"03-01-01"},{"t":"if","id":"2.①","v":"A","body":[{"t":"s","who":"ヨル","x":"……お前の願掛け、ここまで続いたな","mod":"小声","v":"03-01-02"}]},{"t":"if","id":"2.①","v":"B","body":[{"t":"s","who":"ヨル","x":"ここまで静かに来れたのは、排水路のおかげだ","mod":"小声","v":"03-01-03"}]},{"t":"s","who":"アサ","x":"これだけの夢を、一人で……","e":"surprise","v":"03-01-04"},{"t":"s","who":"ヨル","x":"驚くのは後だ。壁のは、ただの飾りだ","mod":"小声","e":"alert","v":"03-01-05"},{"t":"s","who":"ヨル","x":"町の連中の夢が、本当にここにあるのか。親玉の器はどこか。……夢の中をのぞくしかない","mod":"小声","v":"03-01-06"},{"t":"s","who":"アサ","x":"夢の中に、入るんだね。君の、あの力で","e":"neutral","v":"03-01-07"},{"t":"choice","id":"3.①","prompt":"ヨルの力について、何と言う？","opts":[{"label":"「普通の猫じゃないって、知ってたよ」","body":[{"t":"s","who":"ヨル","x":"……いつからだ","mod":"小声","e":"surprise","v":"03-01A-02"},{"t":"s","who":"アサ","x":"初めて会った夜から。目が、猫のものじゃなかったから","e":"neutral","v":"03-01A-03"},{"t":"s","who":"ヨル","x":"……言わなかったのは、お前の優しさか","v":"03-01A-04"}]},{"label":"「何度見ても、すごいよね」","body":[{"t":"s","who":"ヨル","x":"驚くな。当たり前の顔をしてろ","mod":"小声","e":"alert","v":"03-01B-02"},{"t":"s","who":"アサ","x":"でも、本当にすごいと思うんだ","v":"03-01B-03"},{"t":"s","who":"ヨル","x":"……調子が狂う","e":"unamused","v":"03-01B-04"}]},{"label":"「入るとき、痛くない？」","body":[{"t":"s","who":"ヨル","x":"……心配するな。慣れてる","mod":"小声","v":"03-01C-02"},{"t":"s","who":"アサ","x":"慣れてても、聞いておきたかったんだ","v":"03-01C-03"},{"t":"s","who":"ヨル","x":"……少しだけ、冷たい。それだけだ","v":"03-01C-04"}]}],"lv":["03-01A-01","03-01B-01","03-01C-01"]},{"t":"s","who":"ヨル","x":"他言するなよ、アサ","mod":"小声","v":"03-02-01"},{"t":"n","x":"ヨルは寝台にひらりと飛び乗り、市長の枕元に座った。前足を、眠る男の額に、そっと当てる。黒い毛並みが、黄金色の光の中へ、墨が水に溶けるように滲んでいく。","v":"03-02-02"},{"t":"s","who":"ヨル","x":"背に触れろ。離すなよ。迷ったら、戻れない","e":"alert","v":"03-02-03"},{"t":"s","who":"アサ","x":"離さないよ","v":"03-02-04"},{"t":"n","x":"視界が、白く溶けた。","v":"03-02-05"},{"t":"bg","k":"cg_dream"},{"t":"spr","k":"cast_off"},{"t":"n","x":"最初に感じたのは、静けさだった。音が、ない。足元には、鏡のように磨かれた黄金色の床が、どこまでも広がっている。遥か高い天井には、無数の星のような灯りが、動かずに輝いていた。果てしなく続く、黄金色の舞踏会場。","v":"03-02-06"},{"t":"bg","k":"ballroom"},{"t":"spr","k":"cast_on"},{"t":"s","who":"アサ","x":"……静かだね。誰も、いないみたいだ","e":"neutral","v":"03-02-07"},{"t":"s","who":"ヨル","x":"いないんだよ。この夢の主は、ひとりだけだ","v":"03-02-08"},{"t":"n","x":"床のあちこちに、透明な泡が浮かんでいた。ふわりと浮かんでは、ゆっくりと弾けて消える。近づくと、泡の中に、小さな景色が映っている。","v":"03-02-09"},{"t":"choice","id":"3.②","prompt":"どの泡に触れる？","opts":[{"label":"浜辺で貝殻を拾う男の泡","body":[{"t":"n","x":"指先に、潮風の匂いがふわりと広がる。","v":"03-02A-02"},{"t":"s","who":"アサ","x":"……あたたかい。誰かの、ただの休日なのに","v":"03-02A-03"},{"t":"s","who":"ヨル","x":"ただの休日が、金貨二枚で売られる町だ","e":"unamused","v":"03-02A-04"}]},{"label":"祭りの夜に、光を放つ人々の泡","body":[{"t":"n","x":"指先に、遠い歓声が響いた。","v":"03-02B-02"},{"t":"s","who":"アサ","x":"これは……あの職人さんが言ってた祭りだ","e":"surprise","v":"03-02B-03"},{"t":"s","who":"ヨル","x":"……昔は、こうやって空へ返してたんだな","e":"soft","v":"03-02B-04"}]},{"label":"母のそばで微笑む、少年の泡","body":[{"t":"n","x":"指先に、母親の手のぬくもりが伝わる。","v":"03-02C-02"},{"t":"s","who":"アサ","x":"……この子は、夢の中だけは、笑ってるんだね","v":"03-02C-03"},{"t":"s","who":"ヨル","x":"奪われたら、その笑い顔も、ここに閉じ込められたままだ","e":"soft","v":"03-02C-04"}]}],"lv":["03-02A-01","03-02B-01","03-02C-01"]},{"t":"n","x":"さらに進むと、足元でひときわ明るい泡が揺れていた。草原を走る小さな子犬。その後ろを追いかける少女の笑い声。","v":"03-03-01"},{"t":"s","who":"アサ","x":"これは……路地裏の、あの子の夢だ","e":"surprise","v":"03-03-02"},{"t":"spr","k":"girl_happy"},{"t":"n","x":"泡の中の少女は、昼の少女とは別人のように、はじけるような笑顔を浮かべていた。その向こうで、若い母親が手を叩いて笑っている。アサは、しばらく動けなかった。","v":"03-03-03"},{"t":"s","who":"アサ","x":"……あたたかい","v":"03-03-04"},{"t":"s","who":"ヨル","x":"そうだな。だから、取り返しに来たんだろ。泣くのは、後だ","e":"soft","v":"03-03-05"},{"t":"s","who":"アサ","x":"泣いてないよ","e":"uneasy","v":"03-03-06"},{"t":"s","who":"ヨル","x":"声が、泣いてる","e":"soft","v":"03-03-07"},{"t":"spr","k":null},{"t":"n","x":"泡の海の中を、二人はしばらく進んだ。ヨルは、ふと立ち止まり、床に浮かぶ泡のひとつひとつを、鋭い目で見渡した。","v":"03-03-08"},{"t":"s","who":"ヨル","x":"……おかしいな","v":"03-03-09"},{"t":"s","who":"アサ","x":"何が？","e":"neutral","v":"03-03-10"},{"t":"s","who":"ヨル","x":"どの泡にも、市長がいない。ここにあるのは、全部、他人の夢だ","v":"03-03-11"},{"t":"choice","id":"3.③","prompt":"それを聞いて、何と答える？","opts":[{"label":"「自分の夢を、持ってないのかな」","body":[{"t":"s","who":"ヨル","x":"……知るか。だが、その可能性は、ある","v":"03-03A-02"},{"t":"s","who":"アサ","x":"それって、ひどく寂しいことだよ","e":"uneasy","v":"03-03A-03"},{"t":"s","who":"ヨル","x":"同情するなよ。あいつは、他人の夢を食い物にしてるんだ","e":"angry","v":"03-03A-04"}]},{"label":"「他人の夢でしか、満たされないのかも」","body":[{"t":"s","who":"ヨル","x":"……お前にしては、辛辣だな","v":"03-03B-02"},{"t":"s","who":"アサ","x":"ただの推測だよ。……でも、そう考えると、少し怖い","e":"uneasy","v":"03-03B-03"}]},{"label":"「ヨルは、どう思う？」","body":[{"t":"s","who":"ヨル","x":"……俺は、哀れな奴だと思う。……が、それで許す気にはなれねえ","e":"angry","v":"03-03C-02"},{"t":"s","who":"アサ","x":"うん。僕も、同じだ","v":"03-03C-03"}]}],"lv":["03-03A-01","03-03B-01","03-03C-01"]},{"t":"n","x":"そのとき、会場の奥から、淡い光が見えた。黄金色の光の中心に、ひときわ大きな、人の背丈ほどもある星屑のランタンが、ゆっくりと脈打つように輝いている。","v":"03-04-01"},{"t":"s","who":"ヨル","x":"あれが、親ランタンだ","e":"alert","v":"03-04-02"},{"t":"n","x":"ランタンのすぐそばには、豪華な彫刻のほどこされた椅子が二脚並んでいた。一脚には、きらびやかな礼服をまとった男が座っている。夢の中の市長だった。もう一脚は、誰も座っていない。","v":"03-04-03"},{"t":"s","who":"アサ","x":"……一人きりだ","mod":"小声","e":"uneasy","v":"03-04-04"},{"t":"s","who":"ヨル","x":"だから奪うんだろ。一人じゃ、足りないからな","v":"03-04-05"},{"t":"n","x":"その瞬間、会場の光がかすかに揺れ、泡のいくつかが音もなく弾けた。椅子に座っていた市長が、ゆっくりと、こちらへ首を向ける。目は閉じたままなのに、まっすぐに視線を向けているのがわかった。口元に、ゆるやかな微笑みが浮かぶ。","v":"03-04-06"},{"t":"s","who":"市長（夢）","x":"……客人か。夢の中まで、よく来たものだ","e":"smirk","v":"03-04-07"},{"t":"ch","title":"第四章　市長との対峙"},{"t":"n","x":"夢の中の市長は、椅子に腰かけたまま、ゆったりと二人を見下ろしていた。黄金色の礼服の襟元で、宝石が光っている。閉じたまぶたの奥の目は、見えているのかいないのか、わからない。","v":"04-01-01"},{"t":"s","who":"市長（夢）","x":"盗人の分際で、私の夢に入り込むとはね。感心はしないが、珍しくはある。……ところで、君たちは何を盗みに来たのかな","e":"smirk","v":"04-01-02"},{"t":"s","who":"アサ","x":"この町の人たちの夢を、返してもらいに来ました","e":"resolve","v":"04-01-03"},{"t":"s","who":"市長（夢）","x":"返す？ 面白いことを言う。最初から、君たちのものではないだろうに","e":"smirk","v":"04-01-04"},{"t":"s","who":"ヨル","x":"……いきなり正面から行ったな","v":"04-01-05"},{"t":"s","who":"アサ","x":"隠すより、いいと思って","mod":"小声","v":"04-01-06"},{"t":"s","who":"市長（夢）","x":"奪う、という言葉は好きではない。町民は、守られる対価を払っているだけだよ。夢という余分なものを差し出すだけで、安全な夜が手に入る。安い買い物だろう","v":"04-01-07"},{"t":"choice","id":"4.①","prompt":"市長の言葉に、どう返す？","opts":[{"label":"「それは、奪っているんです」","body":[{"t":"s","who":"市長（夢）","x":"言葉の使い方が、まだ幼いな。若者らしい","e":"smirk","v":"04-01A-02"},{"t":"s","who":"アサ","x":"……幼くて、結構です","e":"resolve","v":"04-01A-03"}]},{"label":"「悪夢にうなされる子がいました」","body":[{"t":"s","who":"市長（夢）","x":"毎晩どこかで、誰かがうなされているものだ。それが夜というものだよ","v":"04-01B-02"},{"t":"s","who":"ヨル","x":"……こいつ、本気で言ってやがる","v":"04-01B-03"}]},{"label":"ヨルに任せる","body":[{"t":"s","who":"ヨル","x":"悪夢にうなされてるガキがいたぞ。それが安全な夜か、市長さん","e":"angry","v":"04-01C-02"},{"t":"s","who":"市長（夢）","x":"ほう、しゃべる猫か。珍しいものを連れているね","e":"smirk","v":"04-01C-03"},{"t":"s","who":"アサ","x":"……ありがとう、ヨル","mod":"小声","v":"04-01C-04"},{"t":"s","who":"ヨル","x":"礼はいい。借りにしとく","v":"04-01C-05"}]}],"lv":["04-01A-01","04-01B-01","04-01C-01"]},{"t":"s","who":"市長（夢）","x":"悪夢は、貧しい者の勤勉の証だ。私が幸せを引き受けてやっているのだから、苦労は彼らが引き受けるのが道理だろう","v":"04-02-01"},{"t":"n","x":"アサは怒りを抑えて、静かに息を吐いた。","v":"04-02-02"},{"t":"s","who":"ヨル","x":"……よく堪えた","e":"soft","v":"04-02-03"},{"t":"s","who":"アサ","x":"まだ、堪えてるだけだよ","mod":"小声","e":"uneasy","v":"04-02-04"},{"t":"n","x":"市長が指を鳴らす。ぱちん、と乾いた音が、舞踏会場に響いた。隅の闇から、黒い礼服をまとった顔のない夢の従者たちが、音もなく現れた。一人、二人、五人、十人。二人をぐるりと取り囲む。足元の床が、泡のようにしぼみはじめた。","v":"04-02-05"},{"t":"s","who":"ヨル","x":"まずい。捕まったら、夢の外へ弾き出される。……決めるぞ、アサ","e":"alert","v":"04-02-06"},{"t":"choice","id":"4.②","prompt":"この場の切り抜け方","opts":[{"label":"アサの作戦「あの人に、夢を見せる」","body":[{"t":"bg","k":"cg_confront"},{"t":"spr","k":"cast_off"},{"t":"s","who":"アサ","x":"（一歩前に出て）あなたの夢には、誰もいない","e":"resolve","v":"04-02A-02"},{"t":"s","who":"市長（夢）","x":"……何だと","e":"panic","v":"04-02A-03"},{"t":"s","who":"アサ","x":"足元の泡を、見てください。子犬を追いかける子どもがいる。笑う母親がいる。みんな、誰かと一緒に笑っている。……でも、あなたの椅子の隣は、空っぽだ","e":"resolve","v":"04-02A-04"},{"t":"s","who":"市長（夢）","x":"黙れ","e":"angry","v":"04-02A-05"},{"t":"s","who":"アサ","x":"どの泡にも、あなた自身は、いませんでした。幸せは、独りで食べるものじゃない。分け合うから、夢は光るんだ","e":"resolve","v":"04-02A-06"},{"t":"s","who":"市長（夢）","x":"黙れと言っている！","e":"angry","v":"04-02A-07"},{"t":"bg","k":"ballroom"},{"t":"spr","k":"cast_on"},{"t":"n","x":"市長の声が、初めて、舞踏会場の空気を揺らした。従者たちの動きが乱れ、しぼみかけていた床の崩れが一瞬、止まる。","v":"04-02A-08"},{"t":"s","who":"ヨル","x":"……やるじゃねえか。今だ、アサ！","e":"surprise","v":"04-02A-09"}]},{"label":"ヨルの作戦「持ち主の元へ、まっすぐ」","body":[{"t":"s","who":"ヨル","x":"聞け。夢の主は、あの椅子から動けない。追ってくるのは従者だけだ","e":"alert","v":"04-02B-02"},{"t":"s","who":"アサ","x":"じゃあ、話し合いは、必要ないんだね","mod":"小声","e":"resolve","v":"04-02B-03"},{"t":"s","who":"ヨル","x":"ああ。奪って、逃げる。中央のでかいランタンだ","v":"04-02B-04"},{"t":"n","x":"ヨルがアサの肩から跳ね、従者の足元を縫って駆けぬける。従者たちが慌ててそのあとを追う。その隙に、アサは反対側の隙間へ滑りこむ。","v":"04-02B-05"},{"t":"s","who":"市長（夢）","x":"待て！ 捕まえろ！","e":"angry","v":"04-02B-06"},{"t":"n","x":"だが、市長自身は、椅子から一歩も動けなかった。","v":"04-02B-07"}]}],"lv":["04-02A-01","04-02B-01"]},{"t":"n","x":"二人は従者の輪を抜け、親ランタンの前にたどり着いた。","v":"04-03-01"},{"t":"n","x":"人の背丈ほどもある星屑の器が、ゆっくりと脈打つように輝いている。表面には、無数の小さな光が、水の中の魚のように泳いでいた。ひとつひとつが、町の誰かの夢だった。","v":"04-03-02"},{"t":"s","who":"市長（夢）","x":"やめろ！ それを返せ！ それは、私の、私の夢だぞ！","e":"panic","v":"04-03-03"},{"t":"choice","id":"4.③","prompt":"ランタンに触れる前に、何と言う？","opts":[{"label":"「違います。これは、みんなのです」","body":[{"t":"s","who":"ヨル","x":"……よく言った","e":"soft","v":"04-03A-02"}]},{"label":"「もう十分、持っていたでしょう」","body":[{"t":"s","who":"市長（夢）","x":"……十分、だと？","e":"blank","v":"04-03B-02"},{"t":"s","who":"ヨル","x":"静かに言うな。余計、刺さる","v":"04-03B-03"}]},{"label":"ランタンに、そっと手を伸ばす","body":[{"t":"s","who":"ヨル","x":"……言いたいこと、ないのか","v":"04-03C-02"},{"t":"s","who":"アサ","x":"あるよ。でも、今は、返すのが先だ","mod":"小声","e":"resolve","v":"04-03C-03"}]}],"lv":["04-03A-01","04-03B-01","04-03C-01"]},{"t":"n","x":"アサの指先がランタンに触れたとたん、黄金色の光が、堰を切ったように溢れ出した。まぶしさに目を細めながらも、アサは手を離さなかった。光は、アサの腕を伝って、ヨルの毛並みまで駆けのぼる。温かい、本当に温かい光だった。","v":"04-04-01"},{"t":"s","who":"ヨル","x":"戻るぞ、アサ。夢の外へ","v":"04-04-02"},{"t":"s","who":"アサ","x":"うん","e":"neutral","v":"04-04-03"},{"t":"n","x":"背後で、市長の叫び声が遠くなっていく。従者たちの影が、光に溶けて、輪郭を失っていく。舞踏会場の床も、柱も、天井の星々も、すべてが白い光に包まれた。","v":"04-04-04"},{"t":"n","x":"そして、世界は、音もなく、反転した。","v":"04-04-05"},{"t":"ch","title":"第五章　夜明け"},{"t":"bg","k":"bedroom_night"},{"t":"n","x":"目を開けると、そこは市長の寝室だった。アサは絨毯の上に膝をついている。腕の中には、人の背丈ほどもある星屑のランタンが、重く、温かく抱えられていた。寝台の上では、市長が眠ったまま、苦しげに眉を寄せている。額から立ちのぼる光は、さっきまでの威圧感を失い、細く頼りなく揺れていた。","v":"05-01-01"},{"t":"choice","id":"5.①","prompt":"戻ってきて、最初の一言は？","opts":[{"label":"「重いけど、いい重さだ」","body":[{"t":"s","who":"ヨル","x":"……ああ。落とすなよ","v":"05-01A-02"},{"t":"s","who":"アサ","x":"落とさないよ。絶対","e":"resolve","v":"05-01A-03"}]},{"label":"「……ヨル、無事？」","body":[{"t":"s","who":"ヨル","x":"それはこっちの台詞だ。顔色が悪いぞ、お前","v":"05-01B-02"},{"t":"s","who":"アサ","x":"君の毛並みも、少し乱れてるよ","v":"05-01B-03"},{"t":"s","who":"ヨル","x":"……あとで直す","v":"05-01B-04"}]},{"label":"「現実の空気って、おいしいね」","body":[{"t":"s","who":"ヨル","x":"大げさだな。……だが、わからなくもない","e":"unamused","v":"05-01C-02"}]}],"lv":["05-01A-01","05-01B-01","05-01C-01"]},{"t":"if","id":"4.②","v":"A","body":[{"t":"s","who":"ヨル","x":"……お前の言葉、あの市長にも、少しは届いたかもな","e":"soft","v":"05-02-01"}]},{"t":"if","id":"4.②","v":"B","body":[{"t":"s","who":"ヨル","x":"あの市長、今ごろ椅子の上で歯ぎしりしてるぞ","v":"05-02-02"}]},{"t":"n","x":"窓の外で、東の空が、かすかに白みはじめている。","v":"05-02-03"},{"t":"s","who":"ヨル","x":"夜明けまで、もう時間がない。町の一番高いところへ行くぞ","e":"unamused","v":"05-02-04"},{"t":"s","who":"アサ","x":"時計塔、だね","v":"05-02-05"},{"t":"bg","k":"gate_dim"},{"t":"n","x":"二人は屋敷を抜け出し、丘を駆け下りた。親ランタンが奪われたことで、庭の飾りの光はどれも頼りなく弱まっていた。衛兵たちは、庭が急に暗くなったことに戸惑い、うろたえている。町は、まだ眠っていた。","v":"05-02-06"},{"t":"s","who":"アサ","x":"ごめん、もう少し、ゆっくり走れない？ これ、重くて","v":"05-02-07"},{"t":"s","who":"ヨル","x":"文句を言うな。持ってやろうか","e":"unamused","v":"05-02-08"},{"t":"s","who":"アサ","x":"猫が？","e":"surprise","v":"05-02-09"},{"t":"s","who":"ヨル","x":"……やめとく","v":"05-02-10"},{"t":"bg","k":"tower_predawn"},{"t":"n","x":"時計塔の長い螺旋階段を登りきると、風が頬を打った。眼下には、眠る町が広がっている。大通りの上では、黄金色の灯りが頼りなく瞬き、路地の窓辺には、黒紫のランタンが、まだ冷たく並んでいた。東の空の地平線が、うっすらと金色に染まりはじめる。","v":"05-02-11"},{"t":"s","who":"ヨル","x":"やれ、アサ。お前の、いつもの詩とやらで締めてみろ。……短くな","e":"unamused","v":"05-02-12"},{"t":"choice","id":"5.②","prompt":"夜空へ解き放つ前に、何と言う？","opts":[{"label":"「おかえり、みんなの夢」","body":[{"t":"s","who":"ヨル","x":"……短くて、いいな","v":"05-02A-02"},{"t":"s","who":"アサ","x":"君が、短くしろって言ったから","v":"05-02A-03"}]},{"label":"「夜は、明けるためにあるんだ」","body":[{"t":"s","who":"ヨル","x":"……お前にしては、簡潔だ。悪くない","e":"unamused","v":"05-02B-02"},{"t":"s","who":"アサ","x":"本当は、もう少し長いのがあるんだけど","v":"05-02B-03"},{"t":"s","who":"ヨル","x":"それは、今度にしろ","e":"unamused","v":"05-02B-04"}]},{"label":"「ヨルから先に、何か言ってよ」","body":[{"t":"s","who":"ヨル","x":"……俺が？ 柄じゃねえ","e":"surprise","v":"05-02C-02"},{"t":"s","who":"アサ","x":"でも、君の言葉も聞きたいんだ","v":"05-02C-03"},{"t":"s","who":"ヨル","x":"……じゃあ、一言だけな。……よくやった","e":"soft","v":"05-02C-04"}]}],"lv":["05-02A-01","05-02B-01","05-02C-01"]},{"t":"bg","k":"cg_lantern"},{"t":"spr","k":"cast_off"},{"t":"n","x":"アサがランタンの蓋を開けると、黄金色の光が、無数の粒になって夜空へ舞いあがった。光の粒は、夜明け前の空にゆるやかな弧を描き、町じゅうへ降りそそぐ。","v":"05-03-01"},{"t":"bg","k":"workshop"},{"t":"n","x":"工房の屋根の上で、白い髭の老人が、空を見上げていた。昔、祭りの夜に見た光景が、目の前に広がっている。老人は、震える手で、帽子を胸に押し当てた。","v":"05-03-02"},{"t":"bg","k":"market_morning"},{"t":"n","x":"市場の端の家で、痩せた男が窓を開けた。降りてくる光の粒が、彼の家のランタンの中へ吸い込まれていく。男は、眠る娘の枕元に駆け寄った。娘の頬に、金色の光がやわらかく広がっていく。","v":"05-03-03"},{"t":"bg","k":"girl_morning"},{"t":"spr","k":"npc:mother"},{"t":"n","x":"路地の奥の、小さな家。うなされていた少女の額から、金色の光がゆっくりと立ちのぼった。冷たかった黒紫が、朝霧が晴れるように、澄んだ色に変わっていく。少女は、ふっと表情をゆるめ、小さく寝返りを打った。口元が、かすかに笑っていた。枕元の母親が、そっと手を口に当てる。目から、ぽろぽろと涙がこぼれた。","v":"05-03-04"},{"t":"s","who":"母親","x":"……よかった","v":"05-03-05"},{"t":"bg","k":"tower_morning"},{"t":"spr","k":"cast_on"},{"t":"n","x":"東の空に、最初の朝日が昇る。町じゅうの窓が、金色に染まっていく。","v":"05-03-06"},{"t":"n","x":"時計塔の上で、アサとヨルは、朝日を見ていた。空になったランタンは、アサの腕の中で、羽根のように軽くなっている。","v":"05-03-07"},{"t":"s","who":"アサ","x":"……きれいだね","v":"05-03-08"},{"t":"s","who":"ヨル","x":"まあな。悪くない夜明けだ","v":"05-03-09"},{"t":"n","x":"ヨルが、ぽつりと言う。","v":"05-03-10"},{"t":"if","id":"1.③","v":"A","body":[{"t":"s","who":"ヨル","x":"あの花、まだ石ころの隣にあるだろうな","v":"05-03-11"},{"t":"s","who":"アサ","x":"枯れる前に、あの子が笑ってくれるといいな","v":"05-03-12"}]},{"t":"if","id":"1.③","v":"B","body":[{"t":"s","who":"ヨル","x":"あのガキ、今ごろ石を大きい順に並べ直してるぞ","v":"05-03-13"},{"t":"s","who":"アサ","x":"僕の並べ方を直してる顔が、目に浮かぶよ","v":"05-03-14"}]},{"t":"if","id":"1.③","v":"C","body":[{"t":"s","who":"ヨル","x":"あの時、言えなかった言葉があるだろ。今なら言えるか","v":"05-03-15"},{"t":"s","who":"アサ","x":"……元気でね、かな","v":"05-03-16"}]},{"t":"if","id":"1.④","v":"A","body":[{"t":"s","who":"ヨル","x":"約束、守ったな","e":"soft","v":"05-03-17"},{"t":"s","who":"アサ","x":"君がいたからだよ","v":"05-03-18"}]},{"t":"if","id":"1.④","v":"B","body":[{"t":"s","who":"ヨル","x":"大きく出た分は、ちゃんと取り返したな","v":"05-03-19"},{"t":"s","who":"アサ","x":"そこは、胸を張っていいよね","v":"05-03-20"}]},{"t":"if","id":"1.④","v":"C","body":[{"t":"s","who":"ヨル","x":"口下手のくせに、うまくやったな","e":"soft","v":"05-03-21"},{"t":"s","who":"アサ","x":"結果で話したんだよ","v":"05-03-22"}]},{"t":"if","id":"3.②","v":"A","body":[{"t":"s","who":"アサ","x":"あの浜辺の夢、持ち主のところへ帰れたかな","v":"05-03-23"},{"t":"s","who":"ヨル","x":"帰ってる。休日ぐらい、返してやらねえとな","v":"05-03-24"}]},{"t":"if","id":"3.②","v":"B","body":[{"t":"s","who":"アサ","x":"あの祭り、また見られるかな。屋根の上から","v":"05-03-25"},{"t":"s","who":"ヨル","x":"落ちるなよ。お前は特に","v":"05-03-26"}]},{"t":"if","id":"3.②","v":"C","body":[{"t":"s","who":"アサ","x":"あの子も、今ごろ笑ってるといいな","v":"05-03-27"},{"t":"s","who":"ヨル","x":"夢の中だけじゃなくな","v":"05-03-28"}]},{"t":"choice","id":"5.③","prompt":"ヨルに、何と言う？","opts":[{"label":"「ありがとう、ヨル。君がいたから来られた」","body":[{"t":"s","who":"ヨル","x":"礼なんか、言うな。お前の詩は、聞いてて疲れる","e":"unamused","v":"05-03A-02"},{"t":"s","who":"アサ","x":"うん。でも、また聞いてくれるよね","v":"05-03A-03"},{"t":"s","who":"ヨル","x":"……仕方ねえな。相棒だからな","e":"soft","v":"05-03A-04"}]},{"label":"「君がいてくれて、本当によかった」","body":[{"t":"s","who":"ヨル","x":"……そういうことを、朝っぱらから言うな","e":"unamused","v":"05-03B-02"},{"t":"s","who":"アサ","x":"朝だから、言えるんだよ","v":"05-03B-03"},{"t":"s","who":"ヨル","x":"……勝手にしろ。相棒だからな","e":"soft","v":"05-03B-04"}]},{"label":"ヨルの頭を、撫でてみる","body":[{"t":"s","who":"ヨル","x":"……おい。触るな","v":"05-03C-02"},{"t":"s","who":"アサ","x":"ちょっとだけ。……だめ？","v":"05-03C-03"},{"t":"s","who":"ヨル","x":"……三秒だけだ。相棒だからな","e":"soft","v":"05-03C-04"}]}],"lv":["05-03A-01","05-03B-01","05-03C-01"]},{"t":"bg","k":"bedroom_morning"},{"t":"spr","k":"cast_off"},{"t":"n","x":"同じ朝。市長は、寝台の上で、目を覚ました。部屋は静かだった。壁一面に並んだランタンは、どれも空っぽで、ただの硝子の器に戻っている。","v":"05-04-01"},{"t":"n","x":"毎晩見ていたはずの夢が、思い出せない。いや、それ以前に、あの夢の中に、自分自身が一度も映っていなかったことに、彼はいま初めて気づいていた。長い沈黙のあと、市長は、ゆっくりと窓の外に目をやった。朝日の中で、町が金色に輝いている。路地の窓辺にも、大通りの軒先にも、同じ温かい光が灯っていた。","v":"05-04-02"},{"t":"n","x":"それは、彼の屋敷の庭を照らしていた光と、同じ色をしていた。けれど、まったく違って見えた。","v":"05-04-03"},{"t":"bg","k":"market_morning"},{"t":"n","x":"夢売りの町に、朝が来た。大通りの夢市場では、昨日の露店が店を開けている。けれど、軒先の小瓶は、どれも空っぽだった。","v":"05-04-04"},{"t":"spr","k":"cast_on"},{"t":"s","who":"アサ","x":"今日は、夢を売らないの？","v":"05-04-05"},{"t":"spr","k":"npc:shop"},{"t":"s","who":"店主","x":"さあね。少なくとも、今朝は売る夢がないんだ","v":"05-04-06"},{"t":"s","who":"ヨル","x":"商売上がったりだな","e":"unamused","v":"05-04-07"},{"t":"s","who":"店主","x":"なあに。今夜は、自分で夢を見るさ","v":"05-04-08"},{"t":"bg","k":"cg_road"},{"t":"spr","k":"cast_off"},{"t":"n","x":"町を出る街道の上を、一人の青年と、一匹の黒猫が歩いていた。青年は、旅人の外套の襟を立てて、空になった星屑のランタンを腰に下げている。猫は、青年の肩の上で、あくびをした。","v":"05-04-09"},{"t":"s","who":"ヨル","x":"次は、どこへ行く","v":"05-04-10"},{"t":"bg","k":"road_morning"},{"t":"spr","k":"cast_on"},{"t":"choice","id":"5.④","prompt":"次の行き先は？","opts":[{"label":"「夢に値札のない町で、ぐっすり眠りたいな」","body":[{"t":"s","who":"ヨル","x":"……そんな町、ここ以外ならどこにでもある","v":"05-04A-02"},{"t":"s","who":"アサ","x":"じゃあ、選び放題だ。どこで寝よう","v":"05-04A-03"},{"t":"s","who":"ヨル","x":"寝る前提で話すな。……まあ、悪くねえが","e":"unamused","v":"05-04A-04"}]},{"label":"「海のある町で、本物の砂浜を見たい」","body":[{"t":"s","who":"ヨル","x":"……仕事じゃないのか、それは","e":"unamused","v":"05-04B-02"},{"t":"s","who":"アサ","x":"たまには、休日も必要だよ","v":"05-04B-03"},{"t":"s","who":"ヨル","x":"……まあ、猫にも休みは必要だ","v":"05-04B-04"}]},{"label":"「ヨルが決めて」","body":[{"t":"s","who":"ヨル","x":"……俺に丸投げか","e":"unamused","v":"05-04C-02"},{"t":"s","who":"アサ","x":"君の勘は、僕より当たるから","v":"05-04C-03"},{"t":"s","who":"ヨル","x":"……とりあえず、東だ。朝日のほうへ歩け","v":"05-04C-04"}]}],"lv":["05-04A-01","05-04B-01","05-04C-01"]},{"t":"bg","k":"cg_road"},{"t":"spr","k":"cast_off"},{"t":"n","x":"朝の風が、二人の背中を押した。","v":"05-05-01"},{"t":"n","x":"夜は、終わった。","v":"05-05-02"},{"t":"end"}];
+function* play(nodes, flags) {
+  for (const n of nodes) {
+    if (n.t === 'choice') {
+      const i = yield { t: 'choice', id: n.id, prompt: n.prompt, labels: n.opts.map(o => o.label), lv: n.lv };
+      flags[n.id] = 'ABC'[i];
+      yield* play(n.opts[i].body, flags);
+    } else if (n.t === 'if') {
+      if (flags[n.id] === n.v) yield* play(n.body, flags);
+    } else yield n;
+  }
+}
+if (typeof module !== 'undefined') module.exports = { play };
+
+
+/* ===== 画像フック =====
+   本番では下の ASSETS に相対パス（例 'assets/bg/market_day.webp'）か data: URI を書けばそのまま使われます。 */
+const ASSETS = {
+  bg: { alley_night:'assets/bg_alley_night.webp', gate_dim:'assets/bg_gate_dim.webp', cg_dream:'assets/bg_cg_dream.webp', cg_girlroom:'assets/bg_cg_girlroom.webp', cg_confront:'assets/bg_cg_confront.webp', cg_road:'assets/bg_cg_road.webp', cg_lantern:'assets/bg_cg_lantern.webp', title:'assets/bg_title.webp', market_day:'assets/bg_market_day.webp', workshop:'assets/bg_workshop.webp', tower_day:'assets/bg_tower_day.webp', alley_day:'assets/bg_alley_day.webp', girl_night:'assets/bg_girl_night.webp', gate_night:'assets/bg_gate_night.webp', roof_moon:'assets/bg_roof_moon.webp', corridor:'assets/bg_corridor.webp', drain:'assets/bg_drain.webp', bedroom_night:'assets/bg_bedroom_night.webp', ballroom:'assets/bg_ballroom.webp', tower_predawn:'assets/bg_tower_predawn.webp', tower_morning:'assets/bg_tower_morning.webp', market_morning:'assets/bg_market_morning.webp', girl_morning:'assets/bg_girl_morning.webp', bedroom_morning:'assets/bg_bedroom_morning.webp', road_morning:'assets/bg_road_morning.webp' },
+  ch: { asa:'assets/asa.webp', yoru:'assets/yoru.webp', mayor:'assets/mayor.webp', mayor_seated:'assets/mayor_seated.webp', girl:'assets/girl.webp', girl_happy:'assets/girl_happy.webp', mother:'assets/mother.webp', asa_yoru:'assets/asa_yoru.webp', shop:'assets/shop.webp', craft:'assets/craft.webp', maid:'assets/maid.webp', maid2:'assets/maid2.webp', asa_uneasy:'assets/asa_uneasy.webp', asa_neutral:'assets/asa_neutral.webp', asa_resolve:'assets/asa_resolve.webp', asa_surprise:'assets/asa_surprise.webp', yoru_unamused:'assets/yoru_unamused.webp', mayor_blank:'assets/mayor_blank.webp', mayor_panic:'assets/mayor_panic.webp', mayor_angry:'assets/mayor_angry.webp', mayor_smirk:'assets/mayor_smirk.webp', yoru_angry:'assets/yoru_angry.webp', yoru_alert:'assets/yoru_alert.webp', yoru_soft:'assets/yoru_soft.webp', yoru_surprise:'assets/yoru_surprise.webp', man:'assets/man.webp', collector:'assets/collector.webp', guard:'assets/guard.webp' }
+};
+const LABELS = {
+  title:'タイトル背景', market_day:'昼の市場', workshop:'ランタン職人の工房', tower_day:'昼の時計塔', alley_day:'裏路地（昼）',
+  girl_night:'少女の家（夜）', alley_night:'夜の路地裏', gate_dim:'薄暗い市長邸', gate_night:'市長邸の門前', roof_moon:'月夜の屋根', corridor:'屋敷の廊下', drain:'排水路',
+  bedroom_night:'市長の寝室（夜）', ballroom:'夢の舞踏会場', tower_predawn:'時計塔（夜明け前）', tower_morning:'時計塔（朝）', cg_lantern:'CG：ランタンを開ける', cg_confront:'CG：夢の広間の対峙', cg_dream:'CG：夢の舞踏会場', cg_girlroom:'CG：少女の部屋', cg_road:'CG：朝の街道',
+  market_morning:'朝の市場', girl_morning:'少女の家（朝）', bedroom_morning:'市長の寝室（朝）', road_morning:'町を出る街道',
+  asa:'アサ（立ち絵）', yoru:'ヨル（立ち絵）', mayor:'市長（立ち絵）', mayor_seated:'市長＋椅子二脚（夢の場面）', girl:'少女（通常）', girl_happy:'少女（夢の中の笑顔）', mother:'母親', shop:'店主', craft:'職人', maid:'使用人', maid2:'使用人B', man:'男', collector:'徴収人', guard:'衛兵'
+};
+const PAL = {
+  title:['#0b0e2b','#4a3a7a'], market_day:['#f2c98a','#d9895a'], workshop:['#c79a62','#6b4a33'], tower_day:['#9fc4d8','#e8cf9a'],
+  alley_day:['#b9a58c','#6e5d58'], girl_night:['#2a2745','#4a3a5c'], alley_night:['#1c1c38','#3a3558'], gate_dim:['#0b0e24','#2a2442'], gate_night:['#10132b','#3b2d58'], roof_moon:['#0c1030','#5a5f93'],
+  corridor:['#2a1f3a','#5b3f58'], drain:['#0d1a22','#2b4b4f'], bedroom_night:['#241a3a','#6a3f5a'], ballroom:['#1d1240','#8a6ad0'],
+  tower_predawn:['#151a40','#e09a8a'], tower_morning:['#f5c58a','#f08a7a'], market_morning:['#f7d9a0','#e8a878'],
+  cg_lantern:['#e8b27a','#6a5a9a'], cg_confront:['#e9c27a','#4a3a6a'], cg_dream:['#d8a860','#2a2450'], cg_girlroom:['#2a2745','#5a4a6a'], cg_road:['#f4b98a','#8a8fbf'], girl_morning:['#f6dcb4','#d99a7a'], bedroom_morning:['#f2d6b8','#caa08a'], road_morning:['#f7e0a5','#8fb28a']
+};
+const NIGHT = new Set(['title','alley_night','gate_dim','girl_night','gate_night','roof_moon','corridor','drain','bedroom_night','ballroom','cg_confront','cg_dream','cg_girlroom','tower_predawn']);
+const $ = s => document.querySelector(s);
+document.getElementById('app').append($('#logp'), $('#imgp'));
+const userUrl = {};            // 読み込んだ画像 key -> objectURL
+const urlFor = k => userUrl[k] || ASSETS.bg[k] || ASSETS.ch[k] || null;
+
+/* ---- 仮の立ち絵（SVG） ---- */
+const SV = {
+  asa:`<svg viewBox="0 0 120 260" xmlns="http://www.w3.org/2000/svg"><g stroke="#fff" stroke-width="5" stroke-linejoin="round"><path d="M60 78 C22 84 14 170 8 250 L112 250 C106 170 98 84 60 78Z" fill="#3d3a74"/><circle cx="60" cy="50" r="30" fill="#e8c9a0"/><path d="M28 48 C26 14 94 14 92 48 C80 30 40 30 28 48Z" fill="#f2c261"/></g><text x="60" y="190" text-anchor="middle" class="ph-label">アサ（仮）</text></svg>`,
+  yoru:`<svg viewBox="0 0 160 150" xmlns="http://www.w3.org/2000/svg"><g stroke="#fff" stroke-width="5" stroke-linejoin="round" fill="#1b1a2e"><path d="M128 120 C168 118 160 62 138 70" fill="none" stroke-linecap="round"/><ellipse cx="78" cy="106" rx="50" ry="34"/><circle cx="62" cy="58" r="30"/><path d="M36 42 L40 12 L58 32Z"/><path d="M68 32 L86 12 L90 44Z"/></g><circle cx="52" cy="58" r="5" fill="#f2c261"/><circle cx="73" cy="58" r="5" fill="#f2c261"/><text x="80" y="118" text-anchor="middle" class="ph-label">ヨル（仮）</text></svg>`,
+  mayor:`<svg viewBox="0 0 220 280" xmlns="http://www.w3.org/2000/svg"><g stroke="#fff" stroke-width="5" stroke-linejoin="round"><ellipse cx="110" cy="190" rx="86" ry="84" fill="#6b2f4a"/><circle cx="110" cy="76" r="40" fill="#e8c9a0"/><path d="M72 56 L82 20 L110 42 L138 20 L148 56Z" fill="#f2c261"/></g><text x="110" y="200" text-anchor="middle" class="ph-label">市長（仮）</text></svg>`
+};
+function renderChars(){
+  for (const [slot,key] of [['#sAsa','asa'],['#sYoru','yoru'],['#sMayor','mayor']]) {
+    const exf = {asa:'ax', yoru:'yx', mayor:'mx'}[key], exv = state && state[exf];
+    const base = key === 'mayor' && urlFor('mayor_seated') ? 'mayor_seated' : key;
+    const k2 = exv && urlFor(key + '_' + exv) ? key + '_' + exv : base;
+    const u = urlFor(k2), el = $(slot);
+    el.innerHTML = u ? '' : SV[key]; el.classList.toggle('wide', key === 'mayor' && !!urlFor('mayor_seated'));
+    if (u) { const im = new Image(); im.src = u; im.alt = LABELS[k2]; el.appendChild(im); }
+  }
+  setGirl(state && state.girl); setNpc(state && state.npc);
+  $('#stage').classList.toggle('nocast', !!(state && state.nocast));
+}
+
+/* ---- 背景 ---- */
+let curBg = null;
+function setBg(key){
+  curBg = key;
+  if (key === 'title') { const tu = urlFor('title'); if (tu) { const t = $('#title'); t.style.backgroundImage = `linear-gradient(rgba(8,9,26,.2),rgba(8,9,26,.55)),url("${tu}")`; t.style.backgroundSize = 'cover'; t.style.backgroundPosition = 'center'; } }
+  const wrap = $('#bgwrap'), div = document.createElement('div'); div.className = 'bgl';
+  const u = urlFor(key);
+  if (u) { const im = new Image(); im.src = u; im.alt = LABELS[key] || ''; div.appendChild(im); }
+  else {
+    const [a,b] = PAL[key] || ['#222','#555'];
+    let bgimg = `linear-gradient(180deg,${a},${b})`;
+    if (NIGHT.has(key)) bgimg = 'radial-gradient(1.5px 1.5px at 12% 18%,#fff8,transparent),radial-gradient(1.5px 1.5px at 33% 9%,#fffa,transparent),radial-gradient(1px 1px at 58% 22%,#fff8,transparent),radial-gradient(1.5px 1.5px at 81% 12%,#fff9,transparent),radial-gradient(1px 1px at 90% 30%,#fff7,transparent),radial-gradient(1px 1px at 22% 36%,#fff6,transparent),' + bgimg;
+    div.style.background = bgimg;
+    const t = document.createElement('span'); t.className = 'tag'; t.textContent = `仮背景：${key}`; div.appendChild(t);
+  }
+  wrap.appendChild(div);
+  while (wrap.children.length > 2) wrap.removeChild(wrap.firstChild);
+  const dream = key === 'ballroom';
+  $('#stage').classList.toggle('dream', dream);
+  if (typeof Bgm !== 'undefined' && typeof state !== 'undefined') syncBgm();
+}
+
+
+/* ===== ボイス =====
+   voice/<ID>.mp3 を Web Audio で再生。ID は voice_manifest の「ID」列と同じ（例 01-01-03）。 */
+const VOICE_IDS = new Set(["00-01-01", "01-00-01", "01-01-01", "01-01-02", "01-01-03", "01-01-04", "01-01-05", "01-01-06", "01-01-07", "01-01-08", "01-01-09", "01-01A-01", "01-01A-02", "01-01A-03", "01-01B-01", "01-01B-02", "01-01B-03", "01-01B-04", "01-01C-01", "01-01C-02", "01-01C-03", "01-01C-04", "01-02-01", "01-02-02", "01-02-03", "01-02A-01", "01-02A-02", "01-02A-03", "01-02A-04", "01-02B-01", "01-02B-02", "01-02B-03", "01-02B-04", "01-02C-01", "01-02C-02", "01-02C-03", "01-02C-04", "01-03-01", "01-03-02", "01-03-03", "01-03-04", "01-03-05", "01-03-06", "01-03-07", "01-03-08", "01-03-09", "01-03-10", "01-03-11", "01-03-12", "01-03-13", "01-03-14", "01-03-15", "01-03-16", "01-03A-01", "01-03A-02", "01-03A-03", "01-03A-04", "01-03B-01", "01-03B-02", "01-03B-03", "01-03B-04", "01-03B-05", "01-03C-01", "01-03C-02", "01-03C-03", "01-03C-04", "01-04-01", "01-04-02", "01-04-03", "01-04-04", "01-04-05", "01-04A-01", "01-04A-02", "01-04A-03", "01-04A-04", "01-04B-01", "01-04B-02", "01-04B-03", "01-04B-04", "01-04C-01", "01-04C-02", "01-04C-03", "01-04C-04", "01-05-01", "01-05-02", "01-05-03", "01-05-04", "01-05-05", "02-00-01", "02-01-01", "02-01-02", "02-01-03", "02-01-04", "02-01-05", "02-01-06", "02-01-07", "02-01-08", "02-01A-01", "02-01A-02", "02-01A-03", "02-01A-04", "02-01A-05", "02-01A-06", "02-01A-07", "02-01A-08", "02-01A-09", "02-01A-10", "02-01AA-01", "02-01AA-02", "02-01AA-03", "02-01AB-01", "02-01AB-02", "02-01AB-03", "02-01AB-04", "02-01AC-01", "02-01AC-02", "02-01AC-03", "02-01B-01", "02-01B-02", "02-01B-03", "02-01B-04", "02-01B-05", "02-01B-06", "02-01BA-01", "02-01BA-02", "02-01BA-03", "02-01BA-04", "02-01BA-05", "02-01BB-01", "02-01BB-02", "02-01BB-03", "02-01BB-04", "02-01BC-01", "02-01BC-02", "02-01BC-03", "02-01BC-04", "02-02-01", "02-02-02", "02-02-03", "02-02-04", "02-02-05", "02-03-01", "02-04-01", "02-04-02", "02-04-03", "02-04-04", "02-04-05", "02-04-06", "02-04-07", "02-04-08", "02-04-09", "02-04-10", "02-04-11", "02-04-12", "02-04-13", "02-04A-01", "02-04A-02", "02-04A-03", "02-04A-04", "02-04B-01", "02-04B-02", "02-04B-03", "02-04B-04", "02-04C-01", "02-04C-02", "02-04C-03", "02-04C-04", "02-05-01", "02-05-02", "03-00-01", "03-01-01", "03-01-02", "03-01-03", "03-01-04", "03-01-05", "03-01-06", "03-01-07", "03-01A-01", "03-01A-02", "03-01A-03", "03-01A-04", "03-01B-01", "03-01B-02", "03-01B-03", "03-01B-04", "03-01C-01", "03-01C-02", "03-01C-03", "03-01C-04", "03-02-01", "03-02-02", "03-02-03", "03-02-04", "03-02-05", "03-02-06", "03-02-07", "03-02-08", "03-02-09", "03-02A-01", "03-02A-02", "03-02A-03", "03-02A-04", "03-02B-01", "03-02B-02", "03-02B-03", "03-02B-04", "03-02C-01", "03-02C-02", "03-02C-03", "03-02C-04", "03-03-01", "03-03-02", "03-03-03", "03-03-04", "03-03-05", "03-03-06", "03-03-07", "03-03-08", "03-03-09", "03-03-10", "03-03-11", "03-03A-01", "03-03A-02", "03-03A-03", "03-03A-04", "03-03B-01", "03-03B-02", "03-03B-03", "03-03C-01", "03-03C-02", "03-03C-03", "03-04-01", "03-04-02", "03-04-03", "03-04-04", "03-04-05", "03-04-06", "03-04-07", "04-00-01", "04-01-01", "04-01-02", "04-01-03", "04-01-04", "04-01-05", "04-01-06", "04-01-07", "04-01A-01", "04-01A-02", "04-01A-03", "04-01B-01", "04-01B-02", "04-01B-03", "04-01C-01", "04-01C-02", "04-01C-03", "04-01C-04", "04-01C-05", "04-02-01", "04-02-02", "04-02-03", "04-02-04", "04-02-05", "04-02-06", "04-02A-01", "04-02A-02", "04-02A-03", "04-02A-04", "04-02A-05", "04-02A-06", "04-02A-07", "04-02A-08", "04-02A-09", "04-02B-01", "04-02B-02", "04-02B-03", "04-02B-04", "04-02B-05", "04-02B-06", "04-02B-07", "04-03-01", "04-03-02", "04-03-03", "04-03A-01", "04-03A-02", "04-03B-01", "04-03B-02", "04-03B-03", "04-03C-01", "04-03C-02", "04-03C-03", "04-04-01", "04-04-02", "04-04-03", "04-04-04", "04-04-05", "05-00-01", "05-01-01", "05-01A-01", "05-01A-02", "05-01A-03", "05-01B-01", "05-01B-02", "05-01B-03", "05-01B-04", "05-01C-01", "05-01C-02", "05-02-01", "05-02-02", "05-02-03", "05-02-04", "05-02-05", "05-02-06", "05-02-07", "05-02-08", "05-02-09", "05-02-10", "05-02-11", "05-02-12", "05-02A-01", "05-02A-02", "05-02A-03", "05-02B-01", "05-02B-02", "05-02B-03", "05-02B-04", "05-02C-01", "05-02C-02", "05-02C-03", "05-02C-04", "05-03-01", "05-03-02", "05-03-03", "05-03-04", "05-03-05", "05-03-06", "05-03-07", "05-03-08", "05-03-09", "05-03-10", "05-03-11", "05-03-12", "05-03-13", "05-03-14", "05-03-15", "05-03-16", "05-03-17", "05-03-18", "05-03-19", "05-03-20", "05-03-21", "05-03-22", "05-03-23", "05-03-24", "05-03-25", "05-03-26", "05-03-27", "05-03-28", "05-03A-01", "05-03A-02", "05-03A-03", "05-03A-04", "05-03B-01", "05-03B-02", "05-03B-03", "05-03B-04", "05-03C-01", "05-03C-02", "05-03C-03", "05-03C-04", "05-04-01", "05-04-02", "05-04-03", "05-04-04", "05-04-05", "05-04-06", "05-04-07", "05-04-08", "05-04-09", "05-04-10", "05-04A-01", "05-04A-02", "05-04A-03", "05-04A-04", "05-04B-01", "05-04B-02", "05-04B-03", "05-04B-04", "05-04C-01", "05-04C-02", "05-04C-03", "05-04C-04", "05-05-01", "05-05-02"]);
+const ALL_VOICE_IDS = ["01-01-01", "01-01-02", "01-01-03", "01-01-04", "01-01-05", "01-01-06", "01-01-07", "01-01-08", "01-01-09", "01-01A-01", "01-01A-02", "01-01A-03", "01-01B-01", "01-01B-02", "01-01B-03", "01-01B-04", "01-01C-01", "01-01C-02", "01-01C-03", "01-01C-04", "01-02-01", "01-02-02", "01-02-03", "01-02A-01", "01-02A-02", "01-02A-03", "01-02A-04", "01-02B-01", "01-02B-02", "01-02B-03", "01-02B-04", "01-02C-01", "01-02C-02", "01-02C-03", "01-02C-04", "01-03-01", "01-03-02", "01-03-03", "01-03-04", "01-03-05", "01-03-06", "01-03-07", "01-03-08", "01-03-09", "01-03-10", "01-03-11", "01-03-12", "01-03-13", "01-03-14", "01-03-15", "01-03-16", "01-03A-01", "01-03A-02", "01-03A-03", "01-03A-04", "01-03B-01", "01-03B-02", "01-03B-03", "01-03B-04", "01-03B-05", "01-03C-01", "01-03C-02", "01-03C-03", "01-03C-04", "01-04-01", "01-04-02", "01-04-03", "01-04-04", "01-04-05", "01-04A-01", "01-04A-02", "01-04A-03", "01-04A-04", "01-04B-01", "01-04B-02", "01-04B-03", "01-04B-04", "01-04C-01", "01-04C-02", "01-04C-03", "01-04C-04", "01-05-01", "01-05-02", "01-05-03", "01-05-04", "01-05-05", "02-01-01", "02-01-02", "02-01-03", "02-01-04", "02-01-05", "02-01-06", "02-01-07", "02-01-08", "02-01A-01", "02-01A-02", "02-01A-03", "02-01A-04", "02-01A-05", "02-01A-06", "02-01A-07", "02-01A-08", "02-01A-09", "02-01A-10", "02-01AA-01", "02-01AA-02", "02-01AA-03", "02-01AB-01", "02-01AB-02", "02-01AB-03", "02-01AB-04", "02-01AC-01", "02-01AC-02", "02-01AC-03", "02-02-01", "02-02-02", "02-02-03", "02-02-04", "02-02-05", "02-01B-01", "02-01B-02", "02-01B-03", "02-01B-04", "02-01B-05", "02-01B-06", "02-01BA-01", "02-01BA-02", "02-01BA-03", "02-01BA-04", "02-01BA-05", "02-01BB-01", "02-01BB-02", "02-01BB-03", "02-01BB-04", "02-01BC-01", "02-01BC-02", "02-01BC-03", "02-01BC-04", "02-03-01", "02-04-01", "02-04-02", "02-04-03", "02-04-04", "02-04-05", "02-04-06", "02-04-07", "02-04-08", "02-04-09", "02-04-10", "02-04-11", "02-04-12", "02-04-13", "02-04A-01", "02-04A-02", "02-04A-03", "02-04A-04", "02-04B-01", "02-04B-02", "02-04B-03", "02-04B-04", "02-04C-01", "02-04C-02", "02-04C-03", "02-04C-04", "02-05-01", "02-05-02", "03-01-01", "03-01-02", "03-01-03", "03-01-04", "03-01-05", "03-01-06", "03-01-07", "03-01A-01", "03-01A-02", "03-01A-03", "03-01A-04", "03-01B-01", "03-01B-02", "03-01B-03", "03-01B-04", "03-01C-01", "03-01C-02", "03-01C-03", "03-01C-04", "03-02-01", "03-02-02", "03-02-03", "03-02-04", "03-02-05", "03-02-06", "03-02-07", "03-02-08", "03-02-09", "03-02A-01", "03-02A-02", "03-02A-03", "03-02A-04", "03-02B-01", "03-02B-02", "03-02B-03", "03-02B-04", "03-02C-01", "03-02C-02", "03-02C-03", "03-02C-04", "03-03-01", "03-03-02", "03-03-03", "03-03-04", "03-03-05", "03-03-06", "03-03-07", "03-03-08", "03-03-09", "03-03-10", "03-03-11", "03-03A-01", "03-03A-02", "03-03A-03", "03-03A-04", "03-03B-01", "03-03B-02", "03-03B-03", "03-03C-01", "03-03C-02", "03-03C-03", "03-04-01", "03-04-02", "03-04-03", "03-04-04", "03-04-05", "03-04-06", "03-04-07", "04-01-01", "04-01-02", "04-01-03", "04-01-04", "04-01-05", "04-01-06", "04-01-07", "04-01A-01", "04-01A-02", "04-01A-03", "04-01B-01", "04-01B-02", "04-01B-03", "04-01C-01", "04-01C-02", "04-01C-03", "04-01C-04", "04-01C-05", "04-02-01", "04-02-02", "04-02-03", "04-02-04", "04-02-05", "04-02-06", "04-02A-01", "04-02A-02", "04-02A-03", "04-02A-04", "04-02A-05", "04-02A-06", "04-02A-07", "04-02A-08", "04-02A-09", "04-02B-01", "04-02B-02", "04-02B-03", "04-02B-04", "04-02B-05", "04-02B-06", "04-02B-07", "04-03-01", "04-03-02", "04-03-03", "04-03A-01", "04-03A-02", "04-03B-01", "04-03B-02", "04-03B-03", "04-03C-01", "04-03C-02", "04-03C-03", "04-04-01", "04-04-02", "04-04-03", "04-04-04", "04-04-05", "05-01-01", "05-01A-01", "05-01A-02", "05-01A-03", "05-01B-01", "05-01B-02", "05-01B-03", "05-01B-04", "05-01C-01", "05-01C-02", "05-02-01", "05-02-02", "05-02-03", "05-02-04", "05-02-05", "05-02-06", "05-02-07", "05-02-08", "05-02-09", "05-02-10", "05-02-11", "05-02-12", "05-02A-01", "05-02A-02", "05-02A-03", "05-02B-01", "05-02B-02", "05-02B-03", "05-02B-04", "05-02C-01", "05-02C-02", "05-02C-03", "05-02C-04", "05-03-01", "05-03-02", "05-03-03", "05-03-04", "05-03-05", "05-03-06", "05-03-07", "05-03-08", "05-03-09", "05-03-10", "05-03-11", "05-03-12", "05-03-13", "05-03-14", "05-03-15", "05-03-16", "05-03-17", "05-03-18", "05-03-19", "05-03-20", "05-03-21", "05-03-22", "05-03-23", "05-03-24", "05-03-25", "05-03-26", "05-03-27", "05-03-28", "05-03A-01", "05-03A-02", "05-03A-03", "05-03A-04", "05-03B-01", "05-03B-02", "05-03B-03", "05-03B-04", "05-03C-01", "05-03C-02", "05-03C-03", "05-03C-04", "05-04-01", "05-04-02", "05-04-03", "05-04-04", "05-04-05", "05-04-06", "05-04-07", "05-04-08", "05-04-09", "05-04-10", "05-04A-01", "05-04A-02", "05-04A-03", "05-04A-04", "05-04B-01", "05-04B-02", "05-04B-03", "05-04B-04", "05-04C-01", "05-04C-02", "05-04C-03", "05-04C-04", "05-05-01", "05-05-02", "00-01-01", "01-00-01", "02-00-01", "03-00-01", "04-00-01", "05-00-01"];
+const userAudio = {};   // 'v:<ID>' / 'b:<曲名>' -> Blob（この端末で読み込んだもの）
+const Snd = {
+  ctx:null, gain:null, src:null, cache:new Map(), on:true, auto:false, t:null,
+  init(){
+    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    try { const C = window.AudioContext || window.webkitAudioContext; this.ctx = new C(); this.gain = this.ctx.createGain(); this.gain.connect(this.ctx.destination); } catch(e){ this.ctx = null; }
+    setTimeout(() => Bgm.sync(), 0);
+  },
+  load(id){
+    if (!VOICE_IDS.has(id)) return Promise.resolve(null);
+    if (!this.cache.has(id)) {
+      this.cache.set(id, (userAudio['v:' + id] ? userAudio['v:' + id].arrayBuffer() : fetch('voice/' + id + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }))
+        .then(b => new Promise((res, rej) => this.ctx.decodeAudioData(b, res, rej))).catch(() => null));
+    }
+    return this.cache.get(id);
+  },
+  stop(){ clearTimeout(this.t); if (this.el) { const e = this.el; this.el = null; e.onended = null; try { e.pause(); } catch(x){} } if (this.src) { try { this.src.onended = null; this.src.stop(); } catch(e){} this.src = null; } },
+  async play(id, token){
+    this.stop();
+    if (!this.on || !this.ctx || !id || !VOICE_IDS.has(id)) return false;
+    const buf = await this.load(id);
+    if (token !== Snd.token) return false;
+    if (!buf) {   /* file:// で開いた場合など fetch できないときは <audio> で再生 */
+      if (userAudio['v:' + id]) return false;
+      const a = new Audio('voice/' + id + '.mp3'); this.el = a;
+      a.onended = () => { if (this.el === a) { this.el = null; Snd.ended(token); } };
+      a.onerror = () => { if (this.el === a) this.el = null; };
+      try { await a.play(); } catch(e) { if (this.el === a) this.el = null; return false; }
+      return true;
+    }
+    const s = this.ctx.createBufferSource(); s.buffer = buf; s.connect(this.gain); this.src = s;
+    s.onended = () => { if (this.src === s) { this.src = null; Snd.ended(token); } };
+    s.start(); return true;
+  },
+  token:0,
+  ended(token){ if (token === this.token && this.auto) this.t = setTimeout(() => { if (token === this.token) autoNext(); }, 450); },
+  prefetch(id){ if (!this.ctx || !this.on || !id) return; const m = /^(.*-)(\d\d)$/.exec(id); if (!m) return; for (let k = 1; k <= 2; k++) this.load(m[1] + String(+m[2] + k).padStart(2, '0')); }
+};
+function autoNext(){
+  if (!blocking || blocking.t === 'choice' || blocking.t === 'end') return;
+  if (!$('#card').hidden || anyPanelOpen()) return;
+  if (typing) finishType();
+  advance();
+}
+
+
+/* ===== BGM =====
+   bgm/<曲名>.mp3 をループ再生。場面（背景＋章）から曲名を決めます。ファイルがない曲は無音（前の曲はフェードアウト）。 */
+const BGM_IDS = new Set(["alley_girl", "dream", "ending", "market_day", "mayor", "morning", "release", "stealth", "title"]);
+const BGM_KEYS = ['title','market_day','alley_girl','stealth','dream','mayor','release','morning'];
+const BGM_MAP = {
+  title:'title',
+  market_day:'market_day', workshop:'market_day', tower_day:'market_day',
+  alley_day:'alley_girl', girl_night:'alley_girl', alley_night:'alley_girl', gate_dim:'stealth',
+  gate_night:'stealth', roof_moon:'stealth', corridor:'stealth', drain:'stealth', bedroom_night:'stealth',
+  ballroom:'dream',
+  tower_predawn:'release', cg_lantern:'release', cg_confront:'dream', cg_road:'morning', cg_dream:'dream', cg_girlroom:'alley_girl',
+  tower_morning:'morning', market_morning:'morning', girl_morning:'morning', bedroom_morning:'morning', road_morning:'morning'
+};
+function trackFor(bg, ch){
+  if (bg === 'ballroom' && ch >= 4) return 'mayor';
+  return BGM_MAP[bg] || null;
+}
+const Bgm = {
+  on:true, hold:false, vol:0.2, wantKey:null, cur:null, node:null, buffers:new Map(),
+  load(key){
+    if (!this.buffers.has(key)) this.buffers.set(key, (userAudio['b:' + key] ? userAudio['b:' + key].arrayBuffer() : fetch('bgm/' + key + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }))
+      .then(b => new Promise((res, rej) => Snd.ctx.decodeAudioData(b, res, rej))).catch(() => null));
+    return this.buffers.get(key);
+  },
+  fadeEl(e, from, to, ms, done){
+    const t0 = performance.now(), iv = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); try { e.volume = Math.max(0, Math.min(1, from + (to - from) * k)); } catch(x){} if (k >= 1) { clearInterval(iv); if (done) done(); } }, 50);
+  },
+  fadeOut(n){
+    if (!n) return;
+    if (n.el) { const e = n.el; this.fadeEl(e, e.volume, 0, 1200, () => { try { e.pause(); } catch(x){} }); return; }
+    const t = Snd.ctx.currentTime;
+    try { n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(n.g.gain.value, t); n.g.gain.linearRampToValueAtTime(0, t + 1.2); n.s.stop(t + 1.3); } catch(e){}
+  },
+  want(key){ this.wantKey = key; this.sync(); },
+  async sync(){
+    if (!Snd.ctx || this.hold) return;
+    const key = (this.on && BGM_IDS.has(this.wantKey)) ? this.wantKey : null;
+    if (key === this.cur) return;
+    this.cur = key; const old = this.node; this.node = null; this.fadeOut(old);
+    if (!key) return;
+    const buf = await this.load(key);
+    if (this.cur !== key) return;
+    if (!buf) {   /* fetch できない環境（file:// など）は <audio> でループ再生 */
+      if (userAudio['b:' + key]) return;
+      const e = new Audio('bgm/' + key + '.mp3'); e.loop = true; e.volume = 0; this.node = { el: e };
+      try { await e.play(); } catch(x) { if (this.node && this.node.el === e) this.node = null; return; }
+      if (this.cur !== key) { e.pause(); return; }
+      this.fadeEl(e, 0, this.vol, 1500); return;
+    }
+    const g = Snd.ctx.createGain(), s = Snd.ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.connect(g); g.connect(Snd.ctx.destination);
+    const t = Snd.ctx.currentTime; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(this.vol, t + 1.5); s.start();
+    this.node = { s, g };
+  }
+};
+const chNum = () => { const m = /第(.)章/.exec((state && state.chTitle) || ''); return m ? '〇一二三四五'.indexOf(m[1]) : 0; };
+const syncBgm = () => Bgm.want(trackFor(curBg, chNum()));
+
+/* ---- 進行状態 ---- */
+let pendingGo = null, G, flags, picks, count, state, typeT = null, typing = false, fullText = '', blocking = null, locked = false, capT = null;
+const SAVE_KEY = 'yume-save-v1';
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem(SAVE_KEY)); } catch(e){ return null; } },
+  set(v){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(v)); } catch(e){} },
+  del(){ try { localStorage.removeItem(SAVE_KEY); } catch(e){} }
+};
+const spKind = who => who === 'アサ' ? 'asa' : who === 'ヨル' ? 'yoru' : who === '少女' ? 'girl' : (who === '店主' || who === '母親' || who === '職人' || /^使用人/.test(who) || who === '衛兵' || who === '男' || who === '徴収人') ? 'npc' : /^市長/.test(who) ? 'mayor' : 'other';
+const dispName = who => who.replace(/（夢）$/, '');
+
+function fresh(){ return { mayor:false, chTitle:'', log:[] }; }
+function pull(ans){ const r = G.next(ans); count++; return r.done ? { t:'end' } : r.value; }
+function syncDuo(){ $('#stage').classList.toggle('duo', !!(state && state.girl && state.npc === 'mother')); }
+function setNpc(k){
+  if (state) state.npc = k || null;
+  const el = $('#sNpc'), st = $('#stage'); if (!el) return;
+  el.innerHTML = ''; const u = k ? urlFor(k) : null;
+  if (u) { const im = new Image(); im.src = u; im.alt = LABELS[k] || ''; el.appendChild(im); }
+  el.className = 'slot' + (k ? ' ' + k : ''); st.classList.toggle('npc', !!u); syncDuo();
+}
+function setGirl(k){
+  if (state) state.girl = k || null;
+  const el = $('#sGirl'), st = $('#stage'); if (!el) return;
+  el.innerHTML = ''; const u = k ? urlFor(k) : null;
+  if (u) { const im = new Image(); im.src = u; im.alt = LABELS[k] || ''; el.appendChild(im); }
+  el.classList.toggle('happy', k === 'girl_happy'); st.classList.toggle('girl', !!u); syncDuo();
+}
+function setEx(who, e){
+  if (!state) return;
+  const f = {asa:'ax', yoru:'yx', mayor:'mx'}[who];
+  if ((state[f] || null) === (e || null)) return;
+  state[f] = e || null;
+  const base = who === 'mayor' && urlFor('mayor_seated') ? 'mayor_seated' : who;
+  const u = urlFor(e && urlFor(who + '_' + e) ? who + '_' + e : base), im = $({asa:'#sAsa img', yoru:'#sYoru img', mayor:'#sMayor img'}[who]);
+  if (im && u) im.src = u;
+}
+function applyState(ev){
+  if (ev.t === 'spr') {
+    if (ev.k === 'cast_off' || ev.k === 'cast_on') { state.nocast = ev.k === 'cast_off'; $('#stage').classList.toggle('nocast', state.nocast); }
+    else if (ev.k && ev.k.startsWith('npc:')) setNpc(ev.k.slice(4));
+    else setGirl(ev.k);
+  }
+  else if (ev.t === 'bg') { setGirl(null); setNpc(null); setBg(ev.k); const keepM = ev.k === 'cg_confront' || (ev.k === 'ballroom' && state.afterCgc); state.afterCgc = ev.k === 'cg_confront'; setEx('asa', null); setEx('yoru', null); if (!keepM) { state.mayor = false; setEx('mayor', null); $('#stage').classList.remove('mayor'); } $('#cap').classList.remove('on'); }
+  else if (ev.t === 'ch') { state.chTitle = ev.title; $('#chl').textContent = ev.title.split('　')[0]; syncBgm(); }
+  else if (ev.t === 's') { if (ev.who === 'アサ') setEx('asa', ev.e); else if (ev.who === 'ヨル') setEx('yoru', ev.e); else if (/^市長/.test(ev.who)) setEx('mayor', ev.e); if (spKind(ev.who) === 'mayor') { state.mayor = true; $('#stage').classList.add('mayor'); } state.log.push({ k:spKind(ev.who), who:dispName(ev.who), x:ev.x, mod:ev.mod }); }
+  else if (ev.t === 'n') state.log.push({ k:'nar', x:ev.x });
+}
+
+function newGame(save){
+  flags = {}; picks = []; count = 0; state = fresh(); G = play(STORY, flags);
+  $('#stage').classList.remove('mayor'); $('#stage').dataset.sp = 'none'; $('#chl').textContent = ''; $('#cap').classList.remove('on');
+  hideAll(); setBg('title'); renderChars();
+  let ev = pull();
+  if (save) {
+    let pi = 0;
+    while (count < save.count) {
+      if (ev.t === 'choice') { const a = save.picks[pi++]; picks.push(a); state.log.push({ k:'pick', x:'▶ ' + ev.labels[a] }); ev = pull(a); }
+      else { if (ev.t !== 'end') applyState(ev); ev = pull(); }
+    }
+    ev = showSilent(ev);
+  } else setBg('title');
+  run(ev);
+}
+function showSilent(ev){ return ev; }
+function hideAll(){ ['#title','#card','#end','#logp','#imgp'].forEach(s => $(s).hidden = true); }
+
+function run(ev){
+  for (;;) {
+    if (ev.t === 'bg' || ev.t === 'cap' || ev.t === 'spr') {
+      if (ev.t !== 'cap') applyState(ev); else showCap(ev.x);
+      ev = pull(); continue;
+    }
+    break;
+  }
+  blocking = ev;
+  if (window.__dbgHook) window.__dbgHook(ev, { picks: picks.slice(), count });
+  if (ev.t !== 'end') store.set({ picks:picks.slice(), count, chTitle:state.chTitle });
+  if (ev.t === 'ch') {
+    applyState(ev);
+    const [a, b] = ev.title.split('　'); const c = $('#card');
+    c.innerHTML = ''; const p1 = document.createElement('p'); p1.className = 'big'; p1.textContent = a;
+    const p2 = document.createElement('p'); p2.className = 'mid'; p2.textContent = b || '';
+    const h = document.createElement('p'); h.className = 'hint'; h.textContent = 'タップで始める';
+    c.append(p1, p2, h); c.hidden = false;
+    /* カードの裏で、次の背景・立ち絵を先に反映しておく（タイトル画像が一瞬見えないように） */
+    let nx = pull(); while (nx.t === 'bg' || nx.t === 'spr') { applyState(nx); nx = pull(); }
+    const chn = '一二三四五'.indexOf(ev.title.charAt(1)) + 1;
+    if (chn > 0) { const tk = ++Snd.token; Snd.stop(); Snd.prefetch('0' + chn + '-00-01'); Snd.play('0' + chn + '-00-01', tk); }
+    let tapped = false;
+    c.onclick = async () => {
+      if (tapped) return; tapped = true; c.onclick = null; Snd.token++; Snd.stop();
+      const li = $('#bgwrap').lastElementChild && $('#bgwrap').lastElementChild.querySelector('img');
+      if (li && !li.complete) await new Promise(r => { li.onload = li.onerror = r; setTimeout(r, 1500); });
+      c.hidden = true; run(nx);
+    };
+    setText('', '', ''); $('#choices').hidden = true; $('#nx').classList.remove('on'); return;
+  }
+  $('#card').hidden = true;
+  if (ev.t === 'end') { store.del(); markCleared(); $('#nx').classList.remove('on'); if (window.__noAutoRoll) { $('#end').hidden = false; return; } setTimeout(() => { if (!Roll.running) Roll.start(() => { $('#end').hidden = false; }); }, 500); return; }
+  if (ev.t === 's') {
+    applyState(ev); const k = spKind(ev.who); $('#stage').dataset.sp = k;
+    setText(dispName(ev.who), k, '「' + ev.x + '」', ev.mod); speak(ev.v);
+  } else if (ev.t === 'n') {
+    applyState(ev); $('#stage').dataset.sp = 'none'; setText('', 'nar', ev.x); speak(ev.v);
+  } else if (ev.t === 'choice') {
+    $('#stage').dataset.sp = 'none'; showChoice(ev);
+  }
+}
+function speak(id){
+  const tok = ++Snd.token; Snd.stop();
+  Snd.prefetch(id);
+  Snd.play(id, tok).then(ok => { if (!ok && Snd.auto && tok === Snd.token) { const len = (fullText || '').length; Snd.t = setTimeout(() => { if (tok === Snd.token) autoNext(); }, 1200 + len * 70); } });
+}
+function advance(ans){ run(pull(ans)); }
+
+function showCap(x){
+  const c = $('#cap'); c.textContent = x; c.classList.add('on'); clearTimeout(capT); capT = setTimeout(() => c.classList.remove('on'), 3800);
+}
+function setText(name, kind, text, mod){
+  const n = $('#name'), t = $('#txt');
+  clearInterval(typeT);
+  n.className = kind === 'nar' ? '' : kind; n.textContent = name;
+  t.className = kind === 'nar' ? 'nar' : '';
+  $('#choices').hidden = true; t.hidden = false;
+  t.textContent = ''; $('#nx').classList.remove('on');
+  if (!text) { typing = false; return; }
+  fullText = text; typing = true;
+  if (mod) { const w = document.createElement('span'); w.className = 'wh'; w.textContent = '（' + mod + '）'; t.appendChild(w); }
+  const tn = document.createTextNode(''); t.appendChild(tn);
+  let i = 0;
+  typeT = setInterval(() => {
+    i += 1; tn.data = text.slice(0, i);
+    if (i >= text.length) finishType();
+  }, 26);
+  t._tn = tn;
+}
+function finishType(){
+  clearInterval(typeT); typing = false;
+  const t = $('#txt'); if (t._tn) t._tn.data = fullText;
+  $('#nx').classList.add('on');
+}
+function showChoice(ev){
+  $('#name').className = ''; $('#name').textContent = '';
+  $('#txt').hidden = true; $('#nx').classList.remove('on');
+  const box = $('#choices'); box.innerHTML = '';
+  const pr = document.createElement('div'); pr.className = 'pr'; pr.textContent = '▼ ' + ev.prompt; box.appendChild(pr);
+  ev.labels.forEach((lb, i) => {
+    const b = document.createElement('button'); const nb = document.createElement('b'); nb.textContent = '1' === String(i + 1) ? 'A' : i === 1 ? 'B' : 'C';
+    b.append(nb, document.createTextNode(lb));
+    b.onclick = e => { e.stopPropagation(); choose(i, ev); };
+    box.appendChild(b);
+  });
+  box.hidden = false;
+  Snd.token++; Snd.stop(); (ev.lv || []).forEach(id => Snd.load(id));
+}
+function choose(i, ev){
+  if (!blocking || blocking.t !== 'choice') return;
+  picks.push(i); state.log.push({ k:'pick', x:'▶ ' + ev.labels[i] });
+  $('#choices').hidden = true; const lid = ev.lv && ev.lv[i]; const tok = ++Snd.token; let done = false;
+  const go = () => { if (done) return; done = true; pendingGo = null; advance(i); };
+  Snd.stop(); pendingGo = go;
+  Snd.load(lid).then(buf => {
+    if (!Snd.on || !Snd.ctx || tok !== Snd.token || !lid || !VOICE_IDS.has(lid)) { go(); return; }
+    if (!buf) {   /* file:// など fetch できない環境は <audio> で再生 */
+      if (userAudio['v:' + lid]) { go(); return; }
+      const a = new Audio('voice/' + lid + '.mp3'); Snd.el = a;
+      a.onended = () => { if (Snd.el === a) { Snd.el = null; go(); } };
+      a.onerror = () => { if (Snd.el === a) { Snd.el = null; go(); } };
+      a.play().catch(() => { if (Snd.el === a) { Snd.el = null; go(); } });
+      return;
+    }
+    const src = Snd.ctx.createBufferSource(); src.buffer = buf; src.connect(Snd.gain); Snd.src = src; src.onended = () => { if (Snd.src === src) Snd.src = null; go(); }; src.start();
+  });
+}
+
+/* ---- 入力 ---- */
+function tap(){
+  if (pendingGo) { Snd.stop(); pendingGo(); return; }
+  if (anyPanelOpen() || !blocking) return;
+  if (!$('#title').hidden || !$('#end').hidden || !$('#card').hidden) return;
+  if (blocking.t === 'choice') return;
+  if (typing) { finishType(); return; }
+  advance();
+}
+const anyPanelOpen = () => !$('#logp').hidden || !$('#imgp').hidden;
+document.addEventListener('pointerdown', () => Snd.init(), { capture:true });
+$('#tb').addEventListener('click', tap);
+$('#stage').addEventListener('click', e => { if (e.target.closest('.screen,.panel,button,label')) return; tap(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { $('#logp').hidden = true; $('#imgp').hidden = true; return; }
+  if (anyPanelOpen() || !$('#title').hidden) return;
+  if (blocking && blocking.t === 'choice' && /^[1-3]$/.test(e.key)) { const i = +e.key - 1; if (i < blocking.labels.length) choose(i, blocking); return; }
+  if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') {
+    if (e.target.closest && e.target.closest('button')) return;
+    e.preventDefault();
+    if (!$('#card').hidden) { $('#card').click(); return; }
+    tap();
+  }
+});
+
+/* ---- ログ ---- */
+function openLog(){
+  const b = $('#logb'); b.innerHTML = '';
+  const items = state ? state.log.slice(-300) : [];
+  if (blocking && (blocking.t === 's' || blocking.t === 'n')) {}
+  items.forEach(l => {
+    const d = document.createElement('div'); d.className = 'lg ' + l.k;
+    if (l.who) { const w = document.createElement('span'); w.className = 'w'; w.textContent = l.who; d.appendChild(w); }
+    d.appendChild(document.createTextNode((l.who ? '「' + (l.mod ? '（' + l.mod + '）' : '') + l.x + '」' : l.x)));
+    b.appendChild(d);
+  });
+  if (!items.length) b.textContent = 'まだ何も語られていません。';
+  $('#logp').hidden = false; b.scrollTop = b.scrollHeight;
+}
+
+/* ---- 画像パネル ---- */
+const IDB = {
+  open(){ return new Promise((res, rej) => { try { const r = indexedDB.open('yume-assets', 1); r.onupgradeneeded = () => r.result.createObjectStore('a'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch(e){ rej(e); } }); },
+  async all(){ const db = await this.open(); return new Promise((res, rej) => { const o = {}; const tx = db.transaction('a'); const c = tx.objectStore('a').openCursor(); c.onsuccess = () => { const cur = c.result; if (cur) { o[cur.key] = cur.value; cur.continue(); } else res(o); }; c.onerror = () => rej(c.error); }); },
+  async put(k, v){ const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction('a', 'readwrite'); tx.objectStore('a').put(v, k); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); },
+  async del(k){ const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction('a', 'readwrite'); tx.objectStore('a').delete(k); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); },
+  async clear(){ const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction('a', 'readwrite'); tx.objectStore('a').clear(); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); }
+};
+function useBlob(k, blob){ if (userUrl[k]) URL.revokeObjectURL(userUrl[k]); userUrl[k] = URL.createObjectURL(blob); }
+function refreshAssets(){
+  renderChars(); if (curBg) setBg(curBg); drawImgList();
+}
+function drawImgList(){
+  const box = $('#imgl'); box.innerHTML = ''; const g = document.createElement('div'); g.className = 'as';
+  [...Object.keys(ASSETS.bg), ...Object.keys(ASSETS.ch)].forEach(k => {
+    const r = document.createElement('div'); const ok = !!urlFor(k); r.className = 'ar' + (ok ? ' ok' : '');
+    const c = document.createElement('code'); c.textContent = k;
+    const s = document.createElement('span'); s.textContent = LABELS[k];
+    const st = document.createElement('span'); st.className = 'st'; st.textContent = ok ? '✓ 設定済み' : '仮の絵';
+    r.append(c, s, st); g.appendChild(r);
+  });
+  box.appendChild(g);
+}
+async function loadFiles(files){
+  let n = 0, miss = [];
+  for (const f of files) {
+    const k = f.name.replace(/\.[^.]+$/, '').toLowerCase();
+    if (!(k in ASSETS.bg) && !(k in ASSETS.ch)) { miss.push(f.name); continue; }
+    useBlob(k, f); n++;
+    try { await IDB.put(k, f); } catch(e){}
+  }
+  $('#imgmsg').textContent = `${n}枚を読み込みました。` + (miss.length ? `　名前が一致せず無視：${miss.join('、')}` : '');
+  refreshAssets();
+}
+$('#fIn').addEventListener('change', e => { loadFiles([...e.target.files]); e.target.value = ''; });
+$('#bClr').addEventListener('click', async () => {
+  Object.keys(userUrl).forEach(k => { URL.revokeObjectURL(userUrl[k]); delete userUrl[k]; });
+  try { for (const k of [...Object.keys(ASSETS.bg), ...Object.keys(ASSETS.ch)]) await IDB.del(k); } catch(e){}
+  $('#imgmsg').textContent = '読み込んだ画像を外しました。'; refreshAssets();
+});
+
+
+/* ---- 音声・BGMの差し込み（確認用） ---- */
+const ID_RE = /(?<![0-9A-Za-z])(\d\d-\d\d[A-Z]?-\d\d)(?![0-9])/;
+function audioKeyOf(name){
+  const base = name.replace(/\.[^.]+$/, '');
+  for (const k of BGM_KEYS) if (new RegExp('(?<![A-Za-z_])' + k + '(?![A-Za-z_])', 'i').test(base)) return 'b:' + k;
+  const m = ID_RE.exec(base); if (m) return 'v:' + m[1];
+  return null;
+}
+function drawCov(){
+  const box = $('#acov'); box.innerHTML = '';
+  const have = id => VOICE_IDS.has(id);
+  const by = {}; ALL_VOICE_IDS.forEach(id => { const c = id.slice(0, 2); (by[c] = by[c] || [0, 0])[1]++; if (have(id)) by[c][0]++; });
+  Object.keys(by).sort().forEach(c => {
+    const [a, t] = by[c]; const d = document.createElement('div'); d.className = 'cv';
+    const l = document.createElement('span'); l.textContent = c === '00' ? 'タイトル' : '第' + '〇一二三四五'[+c] + '章';
+    const bar = document.createElement('span'); bar.className = 'bar'; const i = document.createElement('i'); i.style.width = (t ? a / t * 100 : 0) + '%'; bar.appendChild(i);
+    const n = document.createElement('span'); n.textContent = a + ' / ' + t; d.append(l, bar, n); box.appendChild(d);
+  });
+  const d = document.createElement('div'); d.className = 'cv';
+  const bg = BGM_KEYS.filter(k => BGM_IDS.has(k)); d.textContent = 'BGM：' + (bg.length ? bg.join('、') : 'なし') + '（残り：' + (BGM_KEYS.filter(k => !BGM_IDS.has(k)).join('、') || 'なし') + '）';
+  box.appendChild(d);
+}
+async function loadAudio(files){
+  let v = 0, b = 0; const miss = [];
+  for (const f of files) {
+    if (!/\.(wav|mp3|ogg|m4a|aac|flac|opus|webm)$/i.test(f.name) && !(f.type || '').startsWith('audio')) continue;
+    const key = audioKeyOf(f.name);
+    if (!key) { miss.push(f.name); continue; }
+    userAudio[key] = f;
+    if (key[0] === 'v') { VOICE_IDS.add(key.slice(2)); Snd.cache.delete(key.slice(2)); v++; }
+    else { BGM_IDS.add(key.slice(2)); Bgm.buffers.delete(key.slice(2)); b++; }
+    try { await IDB.put(key, f); } catch(e){}
+  }
+  $('#amsg').textContent = `音声 ${v} 件、BGM ${b} 件を読み込みました。` + (miss.length ? `　ID・曲名が見つからず無視：${miss.slice(0, 6).join('、')}${miss.length > 6 ? ' ほか' + (miss.length - 6) + '件' : ''}` : '');
+  drawCov();
+  if (b) { Bgm.cur = null; Bgm.sync(); }
+}
+$('#aIn').addEventListener('change', e => { loadAudio([...e.target.files]); e.target.value = ''; });
+$('#aDir').addEventListener('change', e => { loadAudio([...e.target.files]); e.target.value = ''; });
+$('#aClr').addEventListener('click', async () => {
+  for (const k of Object.keys(userAudio)) {
+    delete userAudio[k]; try { await IDB.del(k); } catch(e){}
+  }
+  location.hash = '';
+  $('#amsg').textContent = '読み込んだ音声を外しました。ページを再読み込みすると元に戻ります。';
+});
+
+/* ---- ボタン ---- */
+$('#bBgm').onclick = () => { Snd.init(); Bgm.on = !Bgm.on; $('#bBgm').textContent = 'BGM ' + (Bgm.on ? 'ON' : 'OFF'); $('#bBgm').setAttribute('aria-pressed', Bgm.on); Bgm.sync(); try { localStorage.setItem('yume-bgm', Bgm.on ? '1' : '0'); } catch(e){} };
+try { if (localStorage.getItem('yume-bgm') === '0') { Bgm.on = false; $('#bBgm').textContent = 'BGM OFF'; $('#bBgm').setAttribute('aria-pressed', 'false'); } } catch(e){}
+$('#bVoice').onclick = () => { Snd.init(); Snd.on = !Snd.on; $('#bVoice').textContent = '音声 ' + (Snd.on ? 'ON' : 'OFF'); $('#bVoice').setAttribute('aria-pressed', Snd.on); if (!Snd.on) { Snd.token++; Snd.stop(); } try { localStorage.setItem('yume-voice', Snd.on ? '1' : '0'); } catch(e){} };
+$('#bAuto').onclick = () => { Snd.init(); Snd.auto = !Snd.auto; $('#bAuto').textContent = 'オート ' + (Snd.auto ? 'ON' : 'OFF'); $('#bAuto').setAttribute('aria-pressed', Snd.auto); if (Snd.auto && blocking && !typing && blocking.t !== 'choice') speak(blocking.v); };
+try { if (localStorage.getItem('yume-voice') === '0') { Snd.on = false; $('#bVoice').textContent = '音声 OFF'; $('#bVoice').setAttribute('aria-pressed', 'false'); } } catch(e){}
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => { document.getElementById(b.dataset.close).hidden = true; });
+$('#bLog').onclick = openLog;
+const openImg = () => { drawImgList(); drawCov(); $('#imgp').hidden = false; };
+
+function toTitle(){
+  clearInterval(typeT); Snd.token++; Snd.stop(); hideAll(); blocking = null; setBg('title'); renderChars();
+  $('#stage').classList.remove('mayor'); $('#stage').dataset.sp = 'none'; $('#chl').textContent = '';
+  setText('', '', ''); $('#choices').hidden = true;
+  const s = store.get(); $('#bCont').hidden = !s; if (s) $('#bCont').textContent = 'つづきから　' + (s.chTitle ? '（' + s.chTitle.split('　')[0] + '）' : '');
+  $('#title').hidden = false; $('#cap').classList.remove('on'); refreshMenu();
+}
+$('#bMenu').onclick = toTitle; $('#bBack').onclick = toTitle;
+async function startWithTitle(){
+  store.del(); Snd.init();
+  const id = '00-01-01';
+  if (!Snd.on || !Snd.ctx || !VOICE_IDS.has(id)) { newGame(null); return; }
+  const buf = await Snd.load(id);
+  if (!buf && userAudio['v:' + id]) { newGame(null); return; }
+  const tc = $('#tcard'); tc.hidden = false; let done = false, tm = null;
+  const go = () => { if (done) return; done = true; clearTimeout(tm); Snd.stop(); tc.hidden = true; tc.onclick = null; newGame(null); };
+  Snd.token++; Snd.stop();
+  tc.onclick = go;
+  if (buf) {
+    const src = Snd.ctx.createBufferSource(); src.buffer = buf; src.connect(Snd.gain); Snd.src = src;
+    src.onended = () => { if (Snd.src === src) { Snd.src = null; tm = setTimeout(go, 900); } };
+    src.start();
+  } else {   /* file:// など fetch できない環境は <audio> で再生 */
+    const a = new Audio('voice/' + id + '.mp3'); Snd.el = a;
+    a.onended = () => { if (Snd.el === a) { Snd.el = null; tm = setTimeout(go, 900); } };
+    a.onerror = () => { if (Snd.el === a) { Snd.el = null; tm = setTimeout(go, 1500); } };
+    try { await a.play(); } catch(e) { Snd.el = null; tm = setTimeout(go, 1500); }
+  }
+}
+$('#bStart').onclick = startWithTitle;
+$('#bAgain').onclick = () => { store.del(); newGame(null); };
+
+/* ---- エンドロール ---- */
+const CLEAR_KEY = 'yume-cleared-v1';
+const cleared = () => { try { return localStorage.getItem(CLEAR_KEY) === '1'; } catch(e){ return false; } };
+const markCleared = () => { try { localStorage.setItem(CLEAR_KEY, '1'); } catch(e){} };
+const refreshMenu = () => { $('#bRoll').hidden = !cleared(); };
+const Roll = (() => {
+  const CH = (k, l, h, w) => ({ k, l, h, w });
+  /* w: 表示の重み。[背景, スプライト配列, 章/選択ラベル] */
+  const A = (bg, ch, o) => Object.assign({ t:'img', bg, ch: ch || [], w:1 }, o || {});
+  const C = (head, names, bg, o) => Object.assign({ t:'cr', head, names, bg, w:.7 }, o || {});
+  const CARDS = [
+    { t:'title', w:1.5 },
+    C('シナリオ・企画・制作', ['クロ'], 'title'),
+    A('market_day', [CH('shop',50,78)], { cap:'第一章　昼と宵の口' }),
+    A('market_day', [CH('man',36,78), CH('collector',64,84)]),
+    A('workshop', [CH('craft',50,82)]),
+    A('tower_day'),
+    A('alley_day', [CH('girl',40,70), CH('mother',62,76)]),
+    C('プログラム・実装', ['Claude'], 'alley_day'),
+    A('cg_girlroom', [], { w:1.2 }),
+    A('gate_night', [], { cap:'第二章　潜入' }),
+    A('roof_moon', [CH('asa',40,84), CH('yoru',62,40)], { lab:'選択　A　月が昇るのを待つ', w:.85 }),
+    A('drain', [CH('asa',40,84), CH('yoru',62,40)], { lab:'選択　B　影の下を行く', w:.85 }),
+    A('corridor', [CH('asa_resolve',36,84), CH('guard',64,88)]),
+    A('bedroom_night'),
+    C('イラスト・背景・デザイン', ['ChatGPT','Gemini'], 'bedroom_night'),
+    A('cg_dream', [], { cap:'第三章　夢の中へ', w:1.2 }),
+    A('ballroom', [CH('asa_neutral',36,84), CH('yoru_soft',62,40)]),
+    A('ballroom', [CH('girl_happy',50,92)]),
+    A('cg_confront', [], { cap:'第四章　市長との対峙', lab:'選択　A　あの人に、夢を見せる', w:1.2 }),
+    A('ballroom', [CH('yoru_alert',34,40), CH('mayor_angry',70,null,52)], { lab:'選択　B　持ち主の元へ、まっすぐ', w:.85 }),
+    C('BGM制作', ['Gemini'], 'ballroom'),
+    A('tower_predawn', [], { cap:'第五章　夜明け' }),
+    A('cg_lantern', [], { w:1.3 }),
+    A('market_morning', [CH('shop',50,78)]),
+    A('girl_morning', [CH('mother',38,76), CH('girl_happy',62,70)]),
+    A('tower_morning', [CH('asa',38,84), CH('yoru_surprise',62,40)]),
+    A('bedroom_morning'),
+    C('音声・朗読', ['VOICEVOX:No.7'], 'bedroom_morning'),
+    A('cg_road', [], { w:1.3 }),
+    C('エンディングテーマ', ['『ポケットの星』','<small>SUNO</small>'], 'road_morning'),
+    { t:'thx', w:2.3 }
+  ];
+  const W = CARDS.reduce((a, c) => a + c.w, 0);
+  let raf = 0, running = false, au = null, t0 = 0, dur = 236, idx = -1, flip = 0, onDone = null, starts = [];
+  const L = [$('#rL0'), $('#rL1')], fr = $('#rfr');
+  const imgEl = (k, cls) => { const u = urlFor(k); if (!u) return null; const im = new Image(); im.src = u; im.className = cls; im.alt = ''; im.decoding = 'async'; return im; };
+  function build(c, alt){
+    const d = document.createElement('div'); d.style.display = 'contents';
+    const frag = document.createDocumentFragment();
+    const add = n => { if (n) frag.appendChild(n); };
+    const div = cls => { const e = document.createElement('div'); e.className = cls; return e; };
+    if (c.t === 'title' || c.t === 'thx') {
+      add(imgEl('title', 'bg'));
+      const dm = div('dim'); if (c.t === 'thx') dm.style.background = 'rgba(5,6,16,.5)'; frag.appendChild(dm);
+      const sp = imgEl('asa_yoru', 'sp'); if (sp) { sp.style.left = c.t === 'title' ? '72%' : '50%'; sp.style.height = c.t === 'title' ? '96%' : '0'; sp.style.display = c.t === 'title' ? '' : 'none'; add(sp); }
+      if (c.t === 'title') { const t = div('ttl'); t.innerHTML = '夢売りの町と<br>夜明けの盗賊'; frag.appendChild(t); }
+      else { const cr = div('cr thx'); cr.innerHTML = '<div class="h">Special Thanks</div><div class="n">最後まで遊んでくださったあなたへ</div>'; frag.appendChild(cr); }
+    } else if (c.t === 'cr') {
+      add(imgEl(c.bg, 'bg')); frag.appendChild(div('dim'));
+      const cr = div('cr'); cr.innerHTML = '<div class="h">' + c.head + '</div><div class="n">' + c.names.map(n => n.startsWith('<') ? n : '<div>' + n + '</div>').join('') + '</div>'; frag.appendChild(cr);
+    } else {
+      add(imgEl(c.bg, 'bg'));
+      c.ch.forEach(o => { const im = imgEl(o.k, 'sp'); if (!im) return; im.style.left = o.l + '%'; if (o.w) im.style.width = o.w + '%'; else im.style.height = o.h + '%'; add(im); });
+      if (c.cap || c.lab) frag.appendChild(div('gr'));
+      if (c.cap) { const e = div('cap'); e.textContent = c.cap; frag.appendChild(e); }
+      if (c.lab) { const e = div('lab'); e.textContent = c.lab; frag.appendChild(e); }
+    }
+    return frag;
+  }
+  function show(i){
+    const c = CARDS[i], lay = L[flip ^ 1], old = L[flip];
+    lay.className = 'lay'; lay.innerHTML = ''; lay.appendChild(build(c)); lay.classList.toggle('alt', i % 2 === 1);
+    void lay.offsetWidth; lay.classList.add('on'); old.classList.remove('on'); flip ^= 1;
+    idx = i;
+  }
+  function plan(){ let t = 1.2; starts = CARDS.map(c => { const s = t; t += c.w / W * (dur - 1.2); return s; }); }
+  const speed = () => (window.__ROLL_SPEED || 1);
+  function loop(){
+    if (!running) return;
+    const e = (performance.now() - t0) / 1000 * speed() + (window.__ROLL_OFFSET || 0);
+    $('#rbar').style.width = Math.min(100, e / dur * 100) + '%';
+    let i = 0; for (let k = 0; k < starts.length; k++) if (e >= starts[k]) i = k;
+    if (i !== idx) show(i);
+    if (e >= dur + 1.5) { finish(); return; }
+    raf = requestAnimationFrame(loop);
+  }
+  function stopAudio(fade){
+    const a = au; au = null; if (!a) return;
+    if (!fade) { try { a.pause(); } catch(x){} return; }
+    let v = a.volume; const iv = setInterval(() => { v -= .06; if (v <= 0) { clearInterval(iv); try { a.pause(); } catch(x){} } else a.volume = v; }, 90);
+  }
+  function finish(skipped){
+    if (!running) return; running = false; cancelAnimationFrame(raf);
+    stopAudio(!skipped);
+    const r = $('#roll'); r.style.transition = 'opacity .8s'; r.style.opacity = '0';
+    setTimeout(() => { r.hidden = true; r.style.opacity = ''; r.style.transition = ''; L.forEach(l => { l.className = 'lay'; l.innerHTML = ''; });
+      Bgm.hold = false; const cb = onDone; onDone = null; if (cb) cb(); Bgm.sync(); }, skipped ? 100 : 800);
+  }
+  function start(cb){
+    if (running) return; running = true; onDone = cb || null; idx = -1;
+    Snd.init(); Snd.token++; Snd.stop();
+    Bgm.hold = true; { const old = Bgm.node; Bgm.node = null; Bgm.cur = null; if (old) Bgm.fadeOut(old); }
+    dur = 236; plan();
+    const r = $('#roll'); r.hidden = false; r.style.opacity = '1';
+    L.forEach(l => { l.className = 'lay'; l.innerHTML = ''; });
+    CARDS.forEach(c => { if (c.bg) urlFor(c.bg); });
+    t0 = performance.now();
+    const a = new Audio('bgm/ending.mp3'); a.volume = Bgm.on ? .6 : 0; au = a;
+    a.addEventListener('loadedmetadata', () => { if (isFinite(a.duration) && a.duration > 30 && au === a) { dur = a.duration - 2; plan(); } });
+    a.play().catch(() => {});
+    raf = requestAnimationFrame(loop);
+  }
+  $('#rskip').onclick = () => finish(true);
+  document.addEventListener('keydown', e => { if (running && e.key === 'Escape') finish(true); });
+  return { start, get running(){ return running; }, get starts(){ return starts; } };
+})();
+$('#bRoll').onclick = () => Roll.start(() => { toTitle(); });
+refreshMenu();
+
+
+
+$('#bCont').onclick = () => { const s = store.get(); if (s) newGame(s); else newGame(null); };
+
+
+/* ---- 導入文（最初のタップで音を解禁してタイトルへ） ---- */
+(() => {
+  const intro = $('#intro'), ih = $('#ih'), gate = $('#gate'); let done = false, t0 = performance.now(), timer = null, started = false;
+  Bgm.hold = true;
+  const total = 5200 + 1600;
+  const showHint = () => { ih.hidden = false; };
+  const begin = () => {
+    if (started) return; started = true; Snd.init();
+    t0 = performance.now(); intro.classList.add('run'); timer = setTimeout(go, total + 1800);
+    gate.style.transition = 'opacity .5s'; gate.style.opacity = '0'; setTimeout(() => { gate.hidden = true; }, 500);
+  };
+  gate.addEventListener('click', begin);
+  gate.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(); } });
+  const go = () => {
+    if (!started || done) return; done = true; clearTimeout(timer);
+    Snd.init(); Bgm.hold = false; Bgm.sync();
+    intro.style.transition = 'opacity .6s'; intro.style.opacity = '0';
+    setTimeout(() => { intro.hidden = true; }, 600);
+  };
+  intro.addEventListener('click', go);
+  intro.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+})();
+
+(async () => {
+  state = fresh(); toTitle();
+})();
+</script>
+
+</body>
+</html>
