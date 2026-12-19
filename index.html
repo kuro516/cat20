@@ -372,7 +372,7 @@ const Snd = {
   ctx:null, gain:null, src:null, cache:new Map(), on:true, auto:false, t:null,
   init(){
     if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
-    try { const C = window.AudioContext || window.webkitAudioContext; this.ctx = new C(); this.gain = this.ctx.createGain(); this.gain.connect(this.ctx.destination); this.ctx.onstatechange = () => { if (this.ctx.state === 'running') Bgm.sync(); }; } catch(e){ this.ctx = null; }
+    try { const C = window.AudioContext || window.webkitAudioContext; this.ctx = new C(); this.gain = this.ctx.createGain(); this.gain.gain.value = 1.7; const cp = this.ctx.createDynamicsCompressor(); cp.threshold.value = -10; cp.knee.value = 8; cp.ratio.value = 6; this.gain.connect(cp); cp.connect(this.ctx.destination); this.ctx.onstatechange = () => { if (this.ctx.state === 'running') Bgm.sync(); }; } catch(e){ this.ctx = null; }
     setTimeout(() => Bgm.sync(), 0);
   },
   load(id){
@@ -433,7 +433,7 @@ function trackFor(bg, ch){
 const Bgm = {
   pre:{},
   prefetch(keys){ keys.forEach(k => { if (!this.pre[k] && BGM_IDS.has(k)) { const p = fetch('bgm/' + k + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); p.catch(() => {}); this.pre[k] = p; } }); },
-  on:true, hold:false, vol:0.2, wantKey:null, cur:null, node:null, buffers:new Map(),
+  on:true, hold:false, vol:0.34, wantKey:null, cur:null, node:null, buffers:new Map(),
   load(key){
     if (!this.buffers.has(key)) this.buffers.set(key, (userAudio['b:' + key] ? userAudio['b:' + key].arrayBuffer() : (this.pre && this.pre[key]) ? this.pre[key] : fetch('bgm/' + key + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }))
       .then(b => new Promise((res, rej) => Snd.ctx.decodeAudioData(b, res, rej))).catch(() => null));
@@ -652,7 +652,8 @@ function choose(i, ev){
 function tap(){
   if (pendingGo) { Snd.stop(); pendingGo(); return; }
   if (anyPanelOpen() || !blocking) return;
-  if (!$('#title').hidden || !$('#end').hidden || !$('#card').hidden) return;
+  if (!$('#card').hidden) { $('#card').click(); return; }   /* 章カード: 下の文字枠のタップでも進む */
+  if (!$('#title').hidden || !$('#end').hidden) return;
   if (blocking.t === 'choice') return;
   if (typing) { finishType(); return; }
   advance();
