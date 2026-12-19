@@ -372,7 +372,7 @@ const Snd = {
   ctx:null, gain:null, src:null, cache:new Map(), on:true, auto:false, t:null,
   init(){
     if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
-    try { const C = window.AudioContext || window.webkitAudioContext; this.ctx = new C(); this.gain = this.ctx.createGain(); this.gain.connect(this.ctx.destination); } catch(e){ this.ctx = null; }
+    try { const C = window.AudioContext || window.webkitAudioContext; this.ctx = new C(); this.gain = this.ctx.createGain(); this.gain.connect(this.ctx.destination); this.ctx.onstatechange = () => { if (this.ctx.state === 'running') Bgm.sync(); }; } catch(e){ this.ctx = null; }
     setTimeout(() => Bgm.sync(), 0);
   },
   load(id){
@@ -657,6 +657,20 @@ function tap(){
 }
 const anyPanelOpen = () => !$('#logp').hidden || !$('#imgp').hidden;
 document.addEventListener('pointerdown', () => Snd.init(), { capture:true });
+/* スマホ向け: タップ（touchend / pointerup / click）で確実に音を解禁し、鳴らせる状態になるまで繰り返す */
+(() => {
+  const EV = ['touchend', 'pointerup', 'click', 'keydown'];
+  const unlock = () => {
+    Snd.init();
+    const c = Snd.ctx; if (!c) return;
+    try { const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch(e){}
+    const done = () => { if (c.state === 'running') { EV.forEach(n => document.removeEventListener(n, unlock, true)); Bgm.sync(); } };
+    try { const r = c.resume(); if (r && r.then) r.then(done, () => {}); else done(); } catch(e){}
+    done();
+  };
+  EV.forEach(n => document.addEventListener(n, unlock, true));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Snd.ctx && Snd.ctx.state !== 'running') { try { Snd.ctx.resume(); } catch(e){} } });
+})();
 $('#tb').addEventListener('click', tap);
 $('#stage').addEventListener('click', e => { if (e.target.closest('.screen,.panel,button,label')) return; tap(); });
 document.addEventListener('keydown', e => {
