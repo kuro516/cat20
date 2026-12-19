@@ -431,9 +431,11 @@ function trackFor(bg, ch){
   return BGM_MAP[bg] || null;
 }
 const Bgm = {
+  pre:{},
+  prefetch(keys){ keys.forEach(k => { if (!this.pre[k] && BGM_IDS.has(k)) { const p = fetch('bgm/' + k + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); p.catch(() => {}); this.pre[k] = p; } }); },
   on:true, hold:false, vol:0.2, wantKey:null, cur:null, node:null, buffers:new Map(),
   load(key){
-    if (!this.buffers.has(key)) this.buffers.set(key, (userAudio['b:' + key] ? userAudio['b:' + key].arrayBuffer() : fetch('bgm/' + key + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }))
+    if (!this.buffers.has(key)) this.buffers.set(key, (userAudio['b:' + key] ? userAudio['b:' + key].arrayBuffer() : (this.pre && this.pre[key]) ? this.pre[key] : fetch('bgm/' + key + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }))
       .then(b => new Promise((res, rej) => Snd.ctx.decodeAudioData(b, res, rej))).catch(() => null));
     return this.buffers.get(key);
   },
@@ -960,10 +962,11 @@ $('#bCont').onclick = () => { const s = store.get(); if (s) newGame(s); else new
 (() => {
   const intro = $('#intro'), ih = $('#ih'), gate = $('#gate'); let done = false, t0 = performance.now(), timer = null, started = false;
   Bgm.hold = true;
+  try { Bgm.prefetch(['title']); setTimeout(() => Bgm.prefetch(['market_day']), 1500); } catch(e){}
   const total = 5200 + 1600;
   const showHint = () => { ih.hidden = false; };
   const begin = () => {
-    if (started) return; started = true; Snd.init();
+    if (started) return; started = true; Snd.init(); try { Bgm.load('title'); } catch(e){}
     t0 = performance.now(); intro.classList.add('run'); timer = setTimeout(go, total + 1800);
     gate.style.transition = 'opacity .5s'; gate.style.opacity = '0'; setTimeout(() => { gate.hidden = true; }, 500);
   };
